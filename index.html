@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>พจนานุกรมอังกฤษ–ไทย (English–Thai Dictionary)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Sarabun', 'Noto Sans Thai', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', 'Sarabun', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .perspective { perspective: 1000px; }
+    .flip-inner {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+    @media print {
+      header, .no-print, #toast, #addWordModal { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .print-clean { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold leading-tight truncate">พจนานุกรมอังกฤษ–ไทยเพื่อการเรียนการสอน</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">เริ่มตั้งแต่ตัวอักษร A–Z · คำอ่านไทย/อังกฤษ · การใช้คำ · พจนานุกรมและแบบทดสอบ</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">เพิ่มคำศัพท์</span>
+        </button>
+        <button id="themeToggleBtn" type="button" title="สลับโหมดสว่าง/มืด" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+          <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 flex items-center gap-1 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800/80">
+      <button type="button" data-tab="alphabet" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 whitespace-nowrap cursor-pointer">
+        <i data-lucide="type" class="w-4 h-4"></i>
+        <span>ตัวอักษร A–Z</span>
+      </button>
+      <button type="button" data-tab="blending" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 whitespace-nowrap cursor-pointer">
+        <i data-lucide="puzzle" class="w-4 h-4"></i>
+        <span>การผสมคำ</span>
+      </button>
+      <button type="button" data-tab="grammar" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 whitespace-nowrap cursor-pointer">
+        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+        <span>การใช้คำ / ชนิดคำ</span>
+      </button>
+      <button type="button" data-tab="dictionary" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 whitespace-nowrap cursor-pointer">
+        <i data-lucide="search" class="w-4 h-4"></i>
+        <span>ค้นหาคำศัพท์</span>
+        <span id="allCountBadge" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">0</span>
+      </button>
+      <button type="button" data-tab="favorites" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 whitespace-nowrap cursor-pointer">
+        <i data-lucide="bookmark" class="w-4 h-4"></i>
+        <span>ที่บันทึกไว้</span>
+        <span id="favCountBadge" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+      </button>
+      <button type="button" data-tab="flashcards" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 whitespace-nowrap cursor-pointer">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>แฟลชการ์ดทบทวน</span>
+      </button>
+      <button type="button" data-tab="quiz" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 whitespace-nowrap cursor-pointer">
+        <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+        <span>แบบทดสอบ</span>
+      </button>
+      <button type="button" data-tab="lesson" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 whitespace-nowrap cursor-pointer">
+        <i data-lucide="file-text" class="w-4 h-4"></i>
+        <span>ใบงาน / บทเรียน</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-5 pb-14">
+    <!-- Alphabet & Phonics View (Beginner Step 1) -->
+    <section id="alphabetView" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold">บทที่ 1: รู้จักตัวอักษร A–Z และเสียงอ่าน (ไทย / English)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">ภาษาอังกฤษมี 26 ตัว แบ่งเป็น <b>สระ (Vowels) 5 ตัว</b> ได้แก่ A, E, I, O, U และ <b>พยัญชนะ (Consonants) 21 ตัว</b></p>
+        </div>
+        <div class="flex items-center gap-1.5" id="alphabetFilterGroup">
+          <button type="button" data-af="all" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer">ทั้งหมด (26)</button>
+          <button type="button" data-af="vowel" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">สระ (5)</button>
+          <button type="button" data-af="consonant" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">พยัญชนะ (21)</button>
+        </div>
+      </div>
+      <div id="alphabetGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- Word Blending & Compound Words View -->
+    <section id="blendingView" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div>
+          <h2 class="text-lg font-bold">การผสมคำและเสียงผสม (ไทย / English)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">ฝึกอ่านตั้งแต่การเอาพยัญชนะ+สระมาต่อกัน (CVC), พยัญชนะผสม (sh/ch/th), สระผสม (ee/oo/ai) ไปจนถึงคำประสม (Compound Words)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="blendingFilterGroup">
+          <button type="button" data-bf="all" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer">ทั้งหมด</button>
+          <button type="button" data-bf="cvc" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">ผสมตัวอักษร (CVC)</button>
+          <button type="button" data-bf="consonant" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">พยัญชนะผสม (sh/ch/th)</button>
+          <button type="button" data-bf="vowel" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">สระผสม (ee/oo/ai)</button>
+          <button type="button" data-bf="compound" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">คำประสม (Compound)</button>
+        </div>
+      </div>
+      <div id="blendingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- Grammar & Word Usage View (Beginner Step 2) -->
+    <section id="grammarView" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h2 class="text-lg font-bold">บทที่ 2: รู้จักชนิดคำและการใช้คำ (ตัวอะไรเป็นอะไร อ่านอย่างไร)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">เข้าใจหน้าที่ของคำแต่ละประเภท พร้อมคำอ่านไทย คำอ่านอังกฤษ (IPA) และปุ่มฟังเสียงอ่านจริง</p>
+      </div>
+      <div id="posGuideGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base font-bold">บทที่ 3: โครงสร้างประโยคพื้นฐาน (Subject + Verb + Object)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ประโยคอังกฤษพื้นฐานเรียงตามลำดับ: <span class="text-indigo-600 dark:text-indigo-400 font-semibold">ประธาน (ใคร)</span> + <span class="text-emerald-600 dark:text-emerald-400 font-semibold">กริยา (ทำอะไร)</span> + <span class="text-amber-600 dark:text-amber-400 font-semibold">กรรม/ส่วนขยาย (อะไร/ที่ไหน)</span></p>
+        </div>
+        <div id="sentenceStarterList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Dictionary & Favorites View -->
+    <section id="dictionaryView" class="space-y-4">
+      <!-- Search & Word of the Day -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="searchInput" type="text" placeholder="พิมพ์คำศัพท์ภาษาอังกฤษ ความหมายไทย หรือคำเหมือน..." class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+              <button id="clearSearchBtn" type="button" title="ล้างคำค้นหา" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <button id="onlineLookupBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-sm font-medium whitespace-nowrap transition cursor-pointer">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+              <span>ค้นหาออนไลน์</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="posFilter" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">ทุกชนิดคำ (POS)</option>
+              <option value="noun">คำนาม (noun)</option>
+              <option value="verb">คำกริยา (verb)</option>
+              <option value="adjective">คำคุณศัพท์ (adjective)</option>
+              <option value="adverb">คำกริยาวิเศษณ์ (adverb)</option>
+              <option value="preposition">คำบุพบท (preposition)</option>
+              <option value="conjunction">คำสันธาน (conjunction)</option>
+            </select>
+            <select id="categoryFilter" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">ทุกหมวดหมู่</option>
+            </select>
+            <select id="levelFilter" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">ทุกระดับ (CEFR)</option>
+              <option value="A1-A2">A1–A2 (พื้นฐาน)</option>
+              <option value="B1-B2">B1–B2 (ระดับกลาง)</option>
+              <option value="C1-C2">C1–C2 (ระดับสูง)</option>
+            </select>
+            <select id="accentSelect" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="en-US">สำเนียง US</option>
+              <option value="en-GB">สำเนียง UK</option>
+            </select>
+            <button id="resetFiltersBtn" type="button" class="text-xs text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 ml-auto cursor-pointer">
+              รีเซ็ตตัวกรอง
+            </button>
+          </div>
+        </div>
+
+        <!-- Word of the Day -->
+        <div id="wotdCard" class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-2 cursor-pointer hover:shadow-md transition">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-white/20">คำศัพท์ประจำวัน</span>
+            <button id="wotdSpeakBtn" type="button" title="ฟังเสียงอ่าน" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition cursor-pointer">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <h2 id="wotdWord" class="text-2xl font-bold tracking-tight">—</h2>
+              <span id="wotdIpa" class="text-xs text-indigo-100 font-mono"></span>
+            </div>
+            <p id="wotdThai" class="text-sm text-indigo-50 mt-1 line-clamp-2"></p>
+          </div>
+          <p class="text-[11px] text-indigo-100/90 flex items-center gap-1">
+            <span>แตะเพื่อดูรายละเอียดเต็ม</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </p>
+        </div>
+      </div>
+
+      <!-- A-Z Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-2.5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div id="alphaBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+      <!-- Online Lookup Status / Result -->
+      <div id="onlineResultContainer" class="hidden"></div>
+
+      <!-- Main Split Layout: Word List + Detail Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Word List -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <h3 id="listHeading" class="text-sm font-semibold">รายการคำศัพท์</h3>
+            <span id="resultCount" class="text-xs text-slate-500 dark:text-slate-400">0 คำ</span>
+          </div>
+          <div id="wordList" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[60vh] lg:max-h-[68vh] overflow-y-auto"></div>
+        </div>
+
+        <!-- Word Detail -->
+        <div id="wordDetailPanel" class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6"></div>
+      </div>
+    </section>
+
+    <!-- Flashcards View -->
+    <section id="flashcardsView" class="hidden space-y-5">
+      <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <select id="flashcardSource" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">คำศัพท์ทั้งหมด</option>
+            <option value="favorites">เฉพาะที่บันทึกไว้</option>
+          </select>
+          <button id="shuffleCardsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm cursor-pointer">
+            <i data-lucide="shuffle" class="w-4 h-4"></i>
+            <span>สลับลำดับ</span>
+          </button>
+        </div>
+        <span id="flashcardProgress" class="text-sm font-medium text-slate-600 dark:text-slate-300">0 / 0</span>
+      </div>
+
+      <div id="flashcardArea" class="max-w-xl mx-auto"></div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="quizView" class="hidden space-y-4">
+      <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="quizLevelSelect" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">ทุกระดับ CEFR</option>
+            <option value="A1-A2">A1–A2 (พื้นฐาน)</option>
+            <option value="B1-B2">B1–B2 (ระดับกลาง)</option>
+            <option value="C1-C2">C1–C2 (ระดับสูง)</option>
+            <option value="favorites">เฉพาะที่บันทึกไว้</option>
+          </select>
+          <select id="quizDirectionSelect" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="en-th">อังกฤษ → ความหมายไทย</option>
+            <option value="th-en">ความหมายไทย → คำศัพท์อังกฤษ</option>
+          </select>
+        </div>
+        <button id="startQuizBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium cursor-pointer">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span>เริ่มชุดใหม่ (10 ข้อ)</span>
+        </button>
+      </div>
+      <div id="quizArea" class="max-w-2xl mx-auto"></div>
+    </section>
+
+    <!-- Lesson / Worksheet View -->
+    <section id="lessonView" class="hidden space-y-4">
+      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="lessonLevelSelect" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">ทุกระดับ CEFR</option>
+            <option value="A1-A2">A1–A2 (พื้นฐาน)</option>
+            <option value="B1-B2">B1–B2 (ระดับกลาง)</option>
+            <option value="C1-C2">C1–C2 (ระดับสูง)</option>
+          </select>
+          <select id="lessonCategorySelect" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">ทุกหมวดหมู่</option>
+          </select>
+          <select id="lessonModeSelect" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="full">โหมดเฉลยครบ (สำหรับผู้สอน)</option>
+            <option value="hide-th">ซ่อนความหมายไทย (ใบงานแปล)</option>
+            <option value="hide-en">ซ่อนคำอังกฤษ (ใบงานสะกดคำ)</option>
+          </select>
+        </div>
+        <button id="printLessonBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium cursor-pointer">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>พิมพ์ใบงาน</span>
+        </button>
+      </div>
+      <div id="lessonSheet" class="print-clean bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 overflow-x-auto"></div>
+    </section>
+  </main>
+
+  <!-- Add Custom Word Modal -->
+  <div id="addWordModal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold">เพิ่มคำศัพท์ใหม่</h3>
+        <button id="closeAddModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="addWordForm" class="p-5 space-y-3.5 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">คำศัพท์ภาษาอังกฤษ *</label>
+            <input name="word" required placeholder="เช่น serendipity" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">คำอ่าน IPA</label>
+            <input name="ipa" placeholder="เช่น /ˌser.ənˈdɪp.ɪ.ti/" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ชนิดคำ (POS) *</label>
+            <select name="pos" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="noun">noun (คำนาม)</option>
+              <option value="verb">verb (คำกริยา)</option>
+              <option value="adjective">adjective (คำคุณศัพท์)</option>
+              <option value="adverb">adverb (คำกริยาวิเศษณ์)</option>
+              <option value="preposition">preposition (คำบุพบท)</option>
+              <option value="conjunction">conjunction (คำสันธาน)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">หมวดหมู่</label>
+            <input name="category" placeholder="เช่น ชีวิตประจำวัน" value="คำศัพท์ของฉัน" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ความหมายภาษาไทย *</label>
+          <input name="th" required placeholder="เช่น โชคลาภที่ได้พบโดยบังเอิญ" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">นิยามภาษาอังกฤษ</label>
+          <textarea name="en" rows="2" placeholder="The occurrence of finding valuable things by chance." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ประโยคตัวอย่าง (อังกฤษ)</label>
+            <input name="exEn" placeholder="Finding that book was pure serendipity." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">คำแปลประโยคตัวอย่าง</label>
+            <input name="exTh" placeholder="การเจอหนังสือเล่มนั้นเป็นความโชคดีโดยบังเอิญจริง ๆ" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">คำเหมือน (คั่นด้วยจุลภาค)</label>
+            <input name="synonyms" placeholder="luck, fortune, chance" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">คำตรงข้าม (คั่นด้วยจุลภาค)</label>
+            <input name="antonyms" placeholder="misfortune, bad luck" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancelAddModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium cursor-pointer">บันทึกคำศัพท์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium shadow-lg"></div>
+
+  <script>
+    // Curated A–Z English–Thai Dictionary Dataset (130 essential words, 5 per letter)
+    const BASE_WORDS = [
+      // A
+      { id: 'abandon', word: 'abandon', ipa: '/əˈbæn.dən/', pos: 'verb', category: 'การกระทำ', th: 'ละทิ้ง, ทอดทิ้ง, ยกเลิก', en: 'To leave someone or something permanently, or stop doing something.', exEn: 'They had to abandon the car in the heavy snow.', exTh: 'พวกเขาต้องทิ้งรถไว้ท่ามกลางหิมะตกหนัก', synonyms: ['desert', 'leave', 'quit'], antonyms: ['keep', 'stay', 'maintain'] },
+      { id: 'ability', word: 'ability', ipa: '/əˈbɪl.ə.ti/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'ความสามารถ, สมรรถภาพ', en: 'The physical or mental power or skill needed to do something.', exEn: 'She has the ability to explain complex ideas clearly.', exTh: 'เธอมีความสามารถในการอธิบายแนวคิดที่ซับซ้อนได้อย่างชัดเจน', synonyms: ['skill', 'capability', 'talent'], antonyms: ['inability', 'weakness'] },
+      { id: 'abroad', word: 'abroad', ipa: '/əˈbrɔːd/', pos: 'adverb', category: 'การเดินทาง', th: 'ในต่างประเทศ, ต่างแดน', en: 'In or to a foreign country or countries.', exEn: 'He plans to study abroad next year.', exTh: 'เขาวางแผนที่จะไปเรียนต่อต่างประเทศในปีหน้า', synonyms: ['overseas', 'internationally'], antonyms: ['locally', 'domestically'] },
+      { id: 'accurate', word: 'accurate', ipa: '/ˈæk.jər.ət/', pos: 'adjective', category: 'วิชาการ', th: 'ถูกต้อง, แม่นยำ', en: 'Correct in all details; exact and free from error.', exEn: 'The weather forecast was surprisingly accurate.', exTh: 'การพยากรณ์อากาศแม่นยำอย่างน่าประหลาดใจ', synonyms: ['precise', 'exact', 'correct'], antonyms: ['inaccurate', 'wrong'] },
+      { id: 'achieve', word: 'achieve', ipa: '/əˈtʃiːv/', pos: 'verb', category: 'การทำงาน', th: 'บรรลุ, ทำได้สำเร็จ', en: 'To successfully bring about or reach a desired goal by effort.', exEn: 'Hard work helped her achieve her goals.', exTh: 'ความพยายามอย่างหนักช่วยให้เธอบรรลุเป้าหมาย', synonyms: ['accomplish', 'attain', 'reach'], antonyms: ['fail', 'miss'] },
+      // B
+      { id: 'balance', word: 'balance', ipa: '/ˈbæl.əns/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'ความสมดุล, ยอดคงเหลือ', en: 'An even distribution of weight or elements; remaining amount of money.', exEn: 'It is important to maintain a healthy work-life balance.', exTh: 'การรักษาสมดุลระหว่างงานและชีวิตส่วนตัวเป็นเรื่องสำคัญ', synonyms: ['equilibrium', 'harmony', 'stability'], antonyms: ['imbalance', 'instability'] },
+      { id: 'benefit', word: 'benefit', ipa: '/ˈben.ɪ.fɪt/', pos: 'noun', category: 'การทำงาน', th: 'ผลประโยชน์, ข้อดี, สวัสดิการ', en: 'An advantage or profit gained from something.', exEn: 'Regular exercise has many health benefits.', exTh: 'การออกกำลังกายสม่ำเสมอมีประโยชน์ต่อสุขภาพมากมาย', synonyms: ['advantage', 'profit', 'gain'], antonyms: ['disadvantage', 'harm'] },
+      { id: 'brave', word: 'brave', ipa: '/breɪv/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'กล้าหาญ, ใจกล้า', en: 'Ready to face and endure danger or pain; showing courage.', exEn: 'The brave firefighter rescued the child from the house.', exTh: 'นักดับเพลิงผู้กล้าหาญช่วยเด็กออกจากบ้าน', synonyms: ['courageous', 'fearless', 'bold'], antonyms: ['cowardly', 'timid'] },
+      { id: 'brief', word: 'brief', ipa: '/briːf/', pos: 'adjective', category: 'การสื่อสาร', th: 'สั้น ๆ, กระชับ, ชั่วครู่', en: 'Lasting for a short time or using few words.', exEn: 'Please give us a brief summary of the meeting.', exTh: 'กรุณาสรุปผลการประชุมให้เราฟังแบบสั้น ๆ', synonyms: ['short', 'concise', 'quick'], antonyms: ['long', 'lengthy'] },
+      { id: 'build', word: 'build', ipa: '/bɪld/', pos: 'verb', category: 'การกระทำ', th: 'สร้าง, ก่อสร้าง, พัฒนา', en: 'To construct something by putting parts or material together.', exEn: 'They want to build a new community library.', exTh: 'พวกเขาต้องการสร้างห้องสมุดชุมชนแห่งใหม่', synonyms: ['construct', 'create', 'assemble'], antonyms: ['destroy', 'demolish'] },
+      // C
+      { id: 'calm', word: 'calm', ipa: '/kɑːm/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'สงบ, ใจเย็น', en: 'Not showing or feeling nervousness, anger, or other strong emotions.', exEn: 'Try to stay calm during an emergency.', exTh: 'พยายามตั้งสติให้สงบเมื่อเกิดเหตุฉุกเฉิน', synonyms: ['peaceful', 'relaxed', 'composed'], antonyms: ['anxious', 'agitated'] },
+      { id: 'capable', word: 'capable', ipa: '/ˈkeɪ.pə.bəl/', pos: 'adjective', category: 'การทำงาน', th: 'มีความสามารถ, ทำได้', en: 'Having the ability, fitness, or quality necessary to do something.', exEn: 'She is fully capable of leading the team.', exTh: 'เธอมีความสามารถเต็มที่ในการนำทีม', synonyms: ['competent', 'able', 'skilled'], antonyms: ['incapable', 'unable'] },
+      { id: 'challenge', word: 'challenge', ipa: '/ˈtʃæl.ɪndʒ/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'ความท้าทาย, อุปสรรคที่ต้องเอาชนะ', en: 'A task or situation that tests someone’s abilities.', exEn: 'Learning a new language is a rewarding challenge.', exTh: 'การเรียนภาษาใหม่เป็นความท้าทายที่คุ้มค่า', synonyms: ['test', 'difficulty', 'obstacle'], antonyms: ['ease', 'simplicity'] },
+      { id: 'combine', word: 'combine', ipa: '/kəmˈbaɪn/', pos: 'verb', category: 'การกระทำ', th: 'รวมกัน, ผสมผสาน', en: 'To unite or merge to form a single thing or group.', exEn: 'Combine the flour, sugar, and eggs in a large bowl.', exTh: 'ผสมแป้ง น้ำตาล และไข่เข้าด้วยกันในชามใบใหญ่', synonyms: ['merge', 'blend', 'unite'], antonyms: ['separate', 'divide'] },
+      { id: 'curious', word: 'curious', ipa: '/ˈkjʊə.ri.əs/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'อยากรู้อยากเห็น, น่าสงสัย', en: 'Eager to know or learn something new.', exEn: 'Children are naturally curious about the world.', exTh: 'เด็ก ๆ มักมีความอยากรู้อยากเห็นเกี่ยวกับโลกโดยธรรมชาติ', synonyms: ['inquisitive', 'interested', 'eager'], antonyms: ['indifferent', 'uninterested'] },
+      // D
+      { id: 'decide', word: 'decide', ipa: '/dɪˈsaɪd/', pos: 'verb', category: 'การกระทำ', th: 'ตัดสินใจ', en: 'To come to a resolution after consideration.', exEn: 'We need to decide where to go for dinner.', exTh: 'เราต้องตัดสินใจว่าจะไปกินข้าวเย็นที่ไหน', synonyms: ['choose', 'determine', 'resolve'], antonyms: ['hesitate', 'doubt'] },
+      { id: 'deliver', word: 'deliver', ipa: '/dɪˈlɪv.ər/', pos: 'verb', category: 'การทำงาน', th: 'ส่งมอบ, จัดส่ง, นำเสนอ', en: 'To bring and hand over a letter, parcel, or goods to the proper destination.', exEn: 'The courier will deliver the package this afternoon.', exTh: 'พนักงานขนส่งจะนำพัสดุมาส่งบ่ายนี้', synonyms: ['bring', 'transport', 'supply'], antonyms: ['keep', 'withhold'] },
+      { id: 'despite', word: 'despite', ipa: '/dɪˈspaɪt/', pos: 'preposition', category: 'การสื่อสาร', th: 'แม้ว่า, ทั้ง ๆ ที่', en: 'Without being affected by; in spite of.', exEn: 'We enjoyed the picnic despite the rain.', exTh: 'เราสนุกกับการปิกนิกแม้ว่าฝนจะตก', synonyms: ['notwithstanding', 'regardless of'], antonyms: ['because of', 'due to'] },
+      { id: 'detail', word: 'detail', ipa: '/ˈdiː.teɪl/', pos: 'noun', category: 'วิชาการ', th: 'รายละเอียด', en: 'An individual feature, fact, or item.', exEn: 'Please pay close attention to every detail.', exTh: 'กรุณาใส่ใจรายละเอียดทุกจุดอย่างใกล้ชิด', synonyms: ['particular', 'feature', 'specific'], antonyms: ['whole', 'overview'] },
+      { id: 'develop', word: 'develop', ipa: '/dɪˈvel.əp/', pos: 'verb', category: 'เทคโนโลยี', th: 'พัฒนา, ก่อให้เกิด', en: 'To grow or cause to grow and become more advanced or mature.', exEn: 'The company plans to develop a faster mobile app.', exTh: 'บริษัทวางแผนจะพัฒนาแอปมือถือที่เร็วขึ้น', synonyms: ['grow', 'improve', 'build'], antonyms: ['decline', 'weaken'] },
+      // E
+      { id: 'eager', word: 'eager', ipa: '/ˈiː.ɡər/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'กระตือรือร้น, อยากทำอย่างมาก', en: 'Strongly wanting to do or have something.', exEn: 'The students were eager to start the experiment.', exTh: 'นักเรียนกระตือรือร้นที่จะเริ่มทำการทดลอง', synonyms: ['keen', 'enthusiastic', 'excited'], antonyms: ['reluctant', 'indifferent'] },
+      { id: 'efficient', word: 'efficient', ipa: '/ɪˈfɪʃ.ənt/', pos: 'adjective', category: 'การทำงาน', th: 'มีประสิทธิภาพ, ประหยัดเวลา/ทรัพยากร', en: 'Achieving maximum productivity with minimum wasted effort or expense.', exEn: 'This new machine is far more efficient than the old one.', exTh: 'เครื่องจักรใหม่นี้มีประสิทธิภาพมากกว่าเครื่องเก่ามาก', synonyms: ['productive', 'effective', 'organized'], antonyms: ['inefficient', 'wasteful'] },
+      { id: 'encourage', word: 'encourage', ipa: '/ɪnˈkʌr.ɪdʒ/', pos: 'verb', category: 'การสื่อสาร', th: 'ให้กำลังใจ, สนับสนุน, กระตุ้น', en: 'To give support, confidence, or hope to someone.', exEn: 'Teachers should encourage students to ask questions.', exTh: 'ครูควรส่งเสริมให้นักเรียนกล้าตั้งคำถาม', synonyms: ['support', 'motivate', 'inspire'], antonyms: ['discourage', 'prevent'] },
+      { id: 'environment', word: 'environment', ipa: '/ɪnˈvaɪ.rən.mənt/', pos: 'noun', category: 'ธรรมชาติ', th: 'สิ่งแวดล้อม, สภาพแวดล้อม', en: 'The surroundings or conditions in which a person, animal, or plant lives.', exEn: 'Recycling helps protect the environment.', exTh: 'การรีไซเคิลช่วยปกป้องสิ่งแวดล้อม', synonyms: ['surroundings', 'nature', 'setting'], antonyms: [] },
+      { id: 'essential', word: 'essential', ipa: '/ɪˈsen.ʃəl/', pos: 'adjective', category: 'วิชาการ', th: 'จำเป็นอย่างยิ่ง, สำคัญมาก', en: 'Absolutely necessary; extremely important.', exEn: 'Clean water is essential for human life.', exTh: 'น้ำสะอาดเป็นสิ่งจำเป็นอย่างยิ่งต่อชีวิตมนุษย์', synonyms: ['vital', 'crucial', 'necessary'], antonyms: ['optional', 'unnecessary'] },
+      // F
+      { id: 'familiar', word: 'familiar', ipa: '/fəˈmɪl.i.ər/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'คุ้นเคย, รู้จักดี', en: 'Well known from long or close association.', exEn: 'Her voice sounds very familiar to me.', exTh: 'เสียงของเธอฟังดูคุ้นหูฉันมาก', synonyms: ['known', 'recognizable', 'common'], antonyms: ['unfamiliar', 'strange'] },
+      { id: 'feature', word: 'feature', ipa: '/ˈfiː.tʃər/', pos: 'noun', category: 'เทคโนโลยี', th: 'คุณสมบัติ, จุดเด่น, ลักษณะเฉพาะ', en: 'A distinctive attribute or aspect of something.', exEn: 'The phone’s best feature is its long battery life.', exTh: 'จุดเด่นที่ดีที่สุดของโทรศัพท์รุ่นนี้คือแบตเตอรี่ที่ใช้งานได้นาน', synonyms: ['characteristic', 'attribute', 'trait'], antonyms: [] },
+      { id: 'flexible', word: 'flexible', ipa: '/ˈflek.sə.bəl/', pos: 'adjective', category: 'การทำงาน', th: 'ยืดหยุ่น, ปรับตัวง่าย', en: 'Able to bend easily without breaking, or able to adapt to change.', exEn: 'We offer flexible working hours for parents.', exTh: 'เรามีชั่วโมงการทำงานที่ยืดหยุ่นสำหรับผู้ปกครอง', synonyms: ['adaptable', 'versatile', 'pliable'], antonyms: ['rigid', 'inflexible'] },
+      { id: 'focus', word: 'focus', ipa: '/ˈfəʊ.kəs/', pos: 'verb', category: 'วิชาการ', th: 'จดจ่อ, มุ่งความสนใจ', en: 'To pay particular attention to something.', exEn: 'Turn off notifications so you can focus on your study.', exTh: 'ปิดการแจ้งเตือนเพื่อให้คุณจดจ่อกับการเรียนได้', synonyms: ['concentrate', 'center', 'target'], antonyms: ['distract', 'scatter'] },
+      { id: 'frequent', word: 'frequent', ipa: '/ˈfriː.kwənt/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'บ่อยครั้ง, ถี่', en: 'Occurring or done on many occasions; in close succession.', exEn: 'He is a frequent visitor to this coffee shop.', exTh: 'เขาเป็นลูกค้าประจำที่มาที่ร้านกาแฟนี้บ่อย ๆ', synonyms: ['common', 'regular', 'repeated'], antonyms: ['rare', 'occasional'] },
+      // G
+      { id: 'gather', word: 'gather', ipa: '/ˈɡæð.ər/', pos: 'verb', category: 'การกระทำ', th: 'รวบรวม, รวมตัวกัน', en: 'To come together or collect from different places.', exEn: 'We will gather all the data before writing the report.', exTh: 'เราจะรวบรวมข้อมูลทั้งหมดก่อนเขียนรายงาน', synonyms: ['collect', 'assemble', 'accumulate'], antonyms: ['scatter', 'disperse'] },
+      { id: 'generous', word: 'generous', ipa: '/ˈdʒen.ər.əs/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'ใจกว้าง, เอื้อเฟื้อเผื่อแผ่', en: 'Showing a readiness to give more than is necessary or expected.', exEn: 'It was generous of you to share your lunch.', exTh: 'คุณใจกว้างมากที่แบ่งอาหารกลางวันให้', synonyms: ['kind', 'charitable', 'giving'], antonyms: ['selfish', 'stingy'] },
+      { id: 'genuine', word: 'genuine', ipa: '/ˈdʒen.ju.ɪn/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'แท้จริง, จริงใจ', en: 'Truly what something is said to be; authentic and sincere.', exEn: 'She offered a genuine apology for being late.', exTh: 'เธอกล่าวคำขอโทษอย่างจริงใจที่มาสาย', synonyms: ['authentic', 'real', 'sincere'], antonyms: ['fake', 'insincere'] },
+      { id: 'gradually', word: 'gradually', ipa: '/ˈɡrædʒ.u.ə.li/', pos: 'adverb', category: 'ชีวิตประจำวัน', th: 'อย่างค่อยเป็นค่อยไป', en: 'In a gradual way; slowly over time.', exEn: 'His English improved gradually through daily practice.', exTh: 'ภาษาอังกฤษของเขาพัฒนาขึ้นอย่างค่อยเป็นค่อยไปจากการฝึกทุกวัน', synonyms: ['slowly', 'steadily', 'progressively'], antonyms: ['suddenly', 'abruptly'] },
+      { id: 'guide', word: 'guide', ipa: '/ɡaɪd/', pos: 'noun', category: 'การเดินทาง', th: 'คู่มือ, ไกด์, ผู้นำทาง', en: 'A person or book that advises or shows the way to others.', exEn: 'This travel guide lists the best local street food.', exTh: 'คู่มือท่องเที่ยวเล่มนี้รวมร้านสตรีทฟู้ดท้องถิ่นที่ดีที่สุด', synonyms: ['manual', 'handbook', 'mentor'], antonyms: [] },
+      // H
+      { id: 'habit', word: 'habit', ipa: '/ˈhæb.ɪt/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'นิสัย, กิจวัตร', en: 'A settled or regular tendency or practice that is hard to give up.', exEn: 'Reading before bed is a great habit.', exTh: 'การอ่านหนังสือก่อนนอนเป็นนิสัยที่ดีมาก', synonyms: ['routine', 'custom', 'practice'], antonyms: [] },
+      { id: 'harmony', word: 'harmony', ipa: '/ˈhɑː.mə.ni/', pos: 'noun', category: 'อารมณ์และนิสัย', th: 'ความปรองดอง, ความกลมกลืน', en: 'The state of being in agreement or pleasing arrangement.', exEn: 'The team worked together in perfect harmony.', exTh: 'ทีมทำงานร่วมกันได้อย่างลงตัวและปรองดอง', synonyms: ['unity', 'peace', 'balance'], antonyms: ['conflict', 'discord'] },
+      { id: 'hesitate', word: 'hesitate', ipa: '/ˈhez.ɪ.teɪt/', pos: 'verb', category: 'การสื่อสาร', th: 'ลังเล, รีรอ', en: 'To pause before saying or doing something, especially through uncertainty.', exEn: 'Do not hesitate to contact us if you need help.', exTh: 'อย่ารีรอที่จะติดต่อเราหากคุณต้องการความช่วยเหลือ', synonyms: ['pause', 'waver', 'delay'], antonyms: ['proceed', 'act'] },
+      { id: 'honest', word: 'honest', ipa: '/ˈɒn.ɪst/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'ซื่อสัตย์, ตรงไปตรงมา', en: 'Free of deceit and untruthfulness; sincere.', exEn: 'Thank you for being honest with me.', exTh: 'ขอบคุณที่ซื่อสัตย์และตรงไปตรงมากับฉัน', synonyms: ['truthful', 'sincere', 'fair'], antonyms: ['dishonest', 'deceitful'] },
+      { id: 'however', word: 'however', ipa: '/haʊˈev.ər/', pos: 'adverb', category: 'การสื่อสาร', th: 'อย่างไรก็ตาม, แต่ทว่า', en: 'Used to introduce a statement that contrasts with something previously said.', exEn: 'The movie was long; however, it was very entertaining.', exTh: 'หนังเรื่องนี้ยาว อย่างไรก็ตามมันสนุกมาก', synonyms: ['nevertheless', 'yet', 'nonetheless'], antonyms: ['therefore', 'consequently'] },
+      // I
+      { id: 'identify', word: 'identify', ipa: '/aɪˈden.tɪ.faɪ/', pos: 'verb', category: 'วิชาการ', th: 'ระบุ, จำแนก, ชี้ตัว', en: 'To establish or indicate who or what someone or something is.', exEn: 'Can you identify the main problem in this report?', exTh: 'คุณช่วยระบุปัญหาหลักในรายงานนี้ได้ไหม', synonyms: ['recognize', 'pinpoint', 'detect'], antonyms: ['confuse', 'overlook'] },
+      { id: 'imagine', word: 'imagine', ipa: '/ɪˈmædʒ.ɪn/', pos: 'verb', category: 'ชีวิตประจำวัน', th: 'จินตนาการ, นึกภาพ', en: 'To form a mental image or concept of something.', exEn: 'Imagine living in a quiet cabin by the lake.', exTh: 'ลองจินตนาการถึงการใช้ชีวิตในกระท่อมเงียบสงบริมทะเลสาบ', synonyms: ['picture', 'envision', 'visualize'], antonyms: [] },
+      { id: 'improve', word: 'improve', ipa: '/ɪmˈpruːv/', pos: 'verb', category: 'การทำงาน', th: 'ปรับปรุง, พัฒนาให้ดีขึ้น', en: 'To make or become better.', exEn: 'We updated the website to improve loading speed.', exTh: 'เราอัปเดตเว็บไซต์เพื่อปรับปรุงความเร็วในการโหลด', synonyms: ['enhance', 'upgrade', 'better'], antonyms: ['worsen', 'decline'] },
+      { id: 'include', word: 'include', ipa: '/ɪnˈkluːd/', pos: 'verb', category: 'การสื่อสาร', th: 'รวมถึง, ประกอบด้วย', en: 'To make someone or something part of a whole.', exEn: 'The ticket price does not include lunch.', exTh: 'ราคาบัตรไม่รวมอาหารกลางวัน', synonyms: ['contain', 'involve', 'comprise'], antonyms: ['exclude', 'omit'] },
+      { id: 'inspire', word: 'inspire', ipa: '/ɪnˈspaɪər/', pos: 'verb', category: 'อารมณ์และนิสัย', th: 'สร้างแรงบันดาลใจ, ดลใจ', en: 'To fill someone with the urge or ability to do or feel something creative.', exEn: 'Her speech helped inspire a new generation of leaders.', exTh: 'สุนทรพจน์ของเธอช่วยสร้างแรงบันดาลใจให้ผู้นำรุ่นใหม่', synonyms: ['motivate', 'encourage', 'spark'], antonyms: ['discourage', 'bore'] },
+      // J
+      { id: 'journey', word: 'journey', ipa: '/ˈdʒɜː.ni/', pos: 'noun', category: 'การเดินทาง', th: 'การเดินทาง, เส้นทางชีวิต', en: 'An act of traveling from one place to another.', exEn: 'The train journey took nearly five hours.', exTh: 'การเดินทางด้วยรถไฟใช้เวลาเกือบห้าชั่วโมง', synonyms: ['trip', 'voyage', 'travel'], antonyms: [] },
+      { id: 'joy', word: 'joy', ipa: '/dʒɔɪ/', pos: 'noun', category: 'อารมณ์และนิสัย', th: 'ความสุข, ความปีติยินดี', en: 'A feeling of great pleasure and happiness.', exEn: 'Music brings great joy to her life.', exTh: 'ดนตรีนำความสุขอย่างมากมาสู่ชีวิตของเธอ', synonyms: ['happiness', 'delight', 'pleasure'], antonyms: ['sorrow', 'sadness'] },
+      { id: 'judge', word: 'judge', ipa: '/dʒʌdʒ/', pos: 'verb', category: 'วิชาการ', th: 'ตัดสิน, ประเมิน', en: 'To form an opinion or conclusion about something.', exEn: 'Do not judge a book by its cover.', exTh: 'อย่าตัดสินหนังสือแค่จากหน้าปก', synonyms: ['evaluate', 'assess', 'rate'], antonyms: ['ignore'] },
+      { id: 'justice', word: 'justice', ipa: '/ˈdʒʌs.tɪs/', pos: 'noun', category: 'วิชาการ', th: 'ความยุติธรรม, ความเที่ยงธรรม', en: 'Just behavior or fair treatment under the law.', exEn: 'Everyone deserves fair justice and equal respect.', exTh: 'ทุกคนสมควรได้รับความยุติธรรมและความเคารพอย่างเท่าเทียม', synonyms: ['fairness', 'equity', 'integrity'], antonyms: ['injustice', 'bias'] },
+      { id: 'justify', word: 'justify', ipa: '/ˈdʒʌs.tɪ.faɪ/', pos: 'verb', category: 'การสื่อสาร', th: 'ให้เหตุผลสนับสนุน, พิสูจน์ว่าถูกต้อง', en: 'To show or prove to be right or reasonable.', exEn: 'Can you justify the extra cost of this project?', exTh: 'คุณสามารถอธิบายเหตุผลของค่าใช้จ่ายเพิ่มเติมในโครงการนี้ได้ไหม', synonyms: ['defend', 'explain', 'validate'], antonyms: ['contradict'] },
+      // K
+      { id: 'keen', word: 'keen', ipa: '/kiːn/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'กระตือรือร้น, เฉียบแหลม', en: 'Having or showing eagerness, enthusiasm, or sharp perception.', exEn: 'He has a keen interest in photography.', exTh: 'เขามีความสนใจอย่างมากในด้านการถ่ายภาพ', synonyms: ['eager', 'enthusiastic', 'sharp'], antonyms: ['uninterested', 'dull'] },
+      { id: 'kindness', word: 'kindness', ipa: '/ˈkaɪnd.nəs/', pos: 'noun', category: 'อารมณ์และนิสัย', th: 'ความเมตตา, ความใจดี', en: 'The quality of being friendly, generous, and considerate.', exEn: 'Small acts of kindness can brighten someone’s day.', exTh: 'ความใจดีเล็ก ๆ น้อย ๆ ช่วยทำให้วันของใครบางคนสดใสขึ้นได้', synonyms: ['compassion', 'generosity', 'warmth'], antonyms: ['cruelty', 'unkindness'] },
+      { id: 'knowledge', word: 'knowledge', ipa: '/ˈnɒl.ɪdʒ/', pos: 'noun', category: 'วิชาการ', th: 'ความรู้, ความเข้าใจ', en: 'Facts, information, and skills acquired through experience or education.', exEn: 'She has deep knowledge of Thai history.', exTh: 'เธอมีความรู้ลึกซึ้งเกี่ยวกับประวัติศาสตร์ไทย', synonyms: ['wisdom', 'understanding', 'information'], antonyms: ['ignorance'] },
+      { id: 'keep', word: 'keep', ipa: '/kiːp/', pos: 'verb', category: 'การกระทำ', th: 'เก็บไว้, รักษาไว้, คงไว้', en: 'To have or retain possession of; continue in a specified condition.', exEn: 'Please keep this receipt for your records.', exTh: 'กรุณาเก็บใบเสร็จนี้ไว้เป็นหลักฐาน', synonyms: ['retain', 'hold', 'preserve'], antonyms: ['lose', 'discard'] },
+      { id: 'key', word: 'key', ipa: '/kiː/', pos: 'adjective', category: 'การทำงาน', th: 'สำคัญยิ่ง, หลัก', en: 'Of crucial importance.', exEn: 'Clear communication is a key factor in teamwork.', exTh: 'การสื่อสารที่ชัดเจนเป็นปัจจัยสำคัญในการทำงานเป็นทีม', synonyms: ['crucial', 'central', 'main'], antonyms: ['minor', 'unimportant'] },
+      // L
+      { id: 'language', word: 'language', ipa: '/ˈlæŋ.ɡwɪdʒ/', pos: 'noun', category: 'การสื่อสาร', th: 'ภาษา', en: 'A structured system of communication used by people.', exEn: 'Learning a second language opens many doors.', exTh: 'การเรียนภาษาที่สองช่วยเปิดโอกาสมากมาย', synonyms: ['tongue', 'dialect', 'speech'], antonyms: [] },
+      { id: 'launch', word: 'launch', ipa: '/lɔːntʃ/', pos: 'verb', category: 'เทคโนโลยี', th: 'เปิดตัว, ปล่อยออกสู่ตลาด, เริ่มต้น', en: 'To start or set in motion an activity, product, or enterprise.', exEn: 'The team will launch the new app next Monday.', exTh: 'ทีมงานจะเปิดตัวแอปใหม่ในวันจันทร์หน้า', synonyms: ['introduce', 'release', 'start'], antonyms: ['cancel', 'stop'] },
+      { id: 'limit', word: 'limit', ipa: '/ˈlɪm.ɪt/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'ขีดจำกัด, ขอบเขต', en: 'A point or level beyond which something does not or may not extend.', exEn: 'There is a speed limit on this highway.', exTh: 'ทางหลวงสายนี้มีการจำกัดความเร็ว', synonyms: ['boundary', 'cap', 'maximum'], antonyms: [] },
+      { id: 'listen', word: 'listen', ipa: '/ˈlɪs.ən/', pos: 'verb', category: 'การสื่อสาร', th: 'ฟัง, ตั้งใจฟัง', en: 'To give one’s attention to a sound or speaker.', exEn: 'I like to listen to podcasts while commuting.', exTh: 'ฉันชอบฟังพอดแคสต์ระหว่างเดินทาง', synonyms: ['hear', 'heed', 'attend'], antonyms: ['ignore'] },
+      { id: 'local', word: 'local', ipa: '/ˈləʊ.kəl/', pos: 'adjective', category: 'การเดินทาง', th: 'ท้องถิ่น, ในพื้นที่', en: 'Relating to a particular area or neighborhood.', exEn: 'We bought fresh vegetables at the local market.', exTh: 'เราซื้อผักสดจากตลาดท้องถิ่น', synonyms: ['regional', 'nearby', 'community'], antonyms: ['global', 'foreign'] },
+      // M
+      { id: 'manage', word: 'manage', ipa: '/ˈmæn.ɪdʒ/', pos: 'verb', category: 'การทำงาน', th: 'จัดการ, บริหาร, ทำได้สำเร็จ', en: 'To be in charge of, control, or succeed in doing something.', exEn: 'She manages a small design studio in Bangkok.', exTh: 'เธอบริหารสตูดิโอออกแบบขนาดเล็กในกรุงเทพฯ', synonyms: ['handle', 'direct', 'oversee'], antonyms: ['neglect', 'fail'] },
+      { id: 'meaning', word: 'meaning', ipa: '/ˈmiː.nɪŋ/', pos: 'noun', category: 'การสื่อสาร', th: 'ความหมาย, นัยสำคัญ', en: 'What is meant by a word, text, concept, or action.', exEn: 'I looked up the meaning of this word in the dictionary.', exTh: 'ฉันเปิดดูความหมายของคำนี้ในพจนานุกรม', synonyms: ['definition', 'sense', 'significance'], antonyms: [] },
+      { id: 'measure', word: 'measure', ipa: '/ˈmeʒ.ər/', pos: 'verb', category: 'วิชาการ', th: 'วัด, ประเมินขนาดหรือปริมาณ', en: 'To ascertain the size, amount, or degree of something.', exEn: 'Measure the room before ordering a new rug.', exTh: 'วัดขนาดห้องก่อนสั่งซื้อพรมผืนใหม่', synonyms: ['gauge', 'assess', 'calculate'], antonyms: ['guess'] },
+      { id: 'memory', word: 'memory', ipa: '/ˈmem.ər.i/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'ความทรงจำ, หน่วยความจำ', en: 'The faculty by which the mind stores and remembers information.', exEn: 'We made wonderful memories on our trip.', exTh: 'เราสร้างความทรงจำที่ยอดเยี่ยมร่วมกันในทริปนี้', synonyms: ['recollection', 'remembrance'], antonyms: ['forgetfulness'] },
+      { id: 'modern', word: 'modern', ipa: '/ˈmɒd.ən/', pos: 'adjective', category: 'เทคโนโลยี', th: 'ทันสมัย, ร่วมสมัย', en: 'Relating to the present or recent times.', exEn: 'The hotel features a clean, modern design.', exTh: 'โรงแรมแห่งนี้มาพร้อมดีไซน์ที่เรียบง่ายและทันสมัย', synonyms: ['contemporary', 'current', 'up-to-date'], antonyms: ['ancient', 'outdated'] },
+      // N
+      { id: 'native', word: 'native', ipa: '/ˈneɪ.tɪv/', pos: 'adjective', category: 'การสื่อสาร', th: 'พื้นเมือง, โดยกำเนิด', en: 'Associated with the place or circumstances of a person’s birth.', exEn: 'Thai is my native language.', exTh: 'ภาษาไทยเป็นภาษาแม่ของฉัน', synonyms: ['indigenous', 'local', 'original'], antonyms: ['foreign'] },
+      { id: 'nature', word: 'nature', ipa: '/ˈneɪ.tʃər/', pos: 'noun', category: 'ธรรมชาติ', th: 'ธรรมชาติ, ลักษณะเนื้อแท้', en: 'The phenomena of the physical world collectively.', exEn: 'Spending time in nature helps reduce stress.', exTh: 'การใช้เวลาท่ามกลางธรรมชาติช่วยลดความเครียดได้', synonyms: ['outdoors', 'environment', 'essence'], antonyms: [] },
+      { id: 'necessary', word: 'necessary', ipa: '/ˈnes.ə.ser.i/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'จำเป็น', en: 'Required to be done, achieved, or present.', exEn: 'A passport is necessary for international travel.', exTh: 'หนังสือเดินทางจำเป็นสำหรับการเดินทางระหว่างประเทศ', synonyms: ['needed', 'required', 'essential'], antonyms: ['unnecessary', 'optional'] },
+      { id: 'notice', word: 'notice', ipa: '/ˈnəʊ.tɪs/', pos: 'verb', category: 'การกระทำ', th: 'สังเกตเห็น, รับรู้', en: 'To become aware of something.', exEn: 'Did you notice the sign at the entrance?', exTh: 'คุณสังเกตเห็นป้ายตรงทางเข้าไหม', synonyms: ['observe', 'spot', 'perceive'], antonyms: ['ignore', 'miss'] },
+      { id: 'novel', word: 'novel', ipa: '/ˈnɒv.əl/', pos: 'noun', category: 'วิชาการ', th: 'นวนิยาย', en: 'A fictitious prose narrative of book length.', exEn: 'She just finished writing her first novel.', exTh: 'เธอเพิ่งเขียนนวนิยายเรื่องแรกของเธอเสร็จ', synonyms: ['story', 'fiction', 'book'], antonyms: [] },
+      // O
+      { id: 'observe', word: 'observe', ipa: '/əbˈzɜːv/', pos: 'verb', category: 'วิชาการ', th: 'สังเกต, เฝ้าดู, ปฏิบัติตาม', en: 'To notice or watch carefully.', exEn: 'Scientists observe animal behavior in the wild.', exTh: 'นักวิทยาศาสตร์สังเกตพฤติกรรมสัตว์ในธรรมชาติ', synonyms: ['watch', 'monitor', 'notice'], antonyms: ['ignore', 'overlook'] },
+      { id: 'obvious', word: 'obvious', ipa: '/ˈɒb.vi.əs/', pos: 'adjective', category: 'การสื่อสาร', th: 'ชัดเจน, เห็นได้ชัด', en: 'Easily perceived or understood; clear and self-evident.', exEn: 'The solution became obvious after we checked the chart.', exTh: 'ทางออกชัดเจนขึ้นทันทีหลังจากเราดูแผนภูมิ', synonyms: ['clear', 'evident', 'apparent'], antonyms: ['hidden', 'obscure'] },
+      { id: 'offer', word: 'offer', ipa: '/ˈɒf.ər/', pos: 'verb', category: 'การทำงาน', th: 'เสนอ, ยื่นให้, มอบให้', en: 'To present or proffer something for someone to accept or reject.', exEn: 'They offered him a position as project manager.', exTh: 'พวกเขาเสนอตำแหน่งผู้จัดการโครงการให้เขา', synonyms: ['provide', 'propose', 'give'], antonyms: ['refuse', 'withdraw'] },
+      { id: 'opportunity', word: 'opportunity', ipa: '/ˌɒp.əˈtjuː.nə.ti/', pos: 'noun', category: 'การทำงาน', th: 'โอกาส', en: 'A set of circumstances that makes it possible to do something.', exEn: 'This internship is a great opportunity to learn.', exTh: 'การฝึกงานครั้งนี้เป็นโอกาสที่ดีมากในการเรียนรู้', synonyms: ['chance', 'opening', 'possibility'], antonyms: [] },
+      { id: 'organize', word: 'organize', ipa: '/ˈɔː.ɡən.aɪz/', pos: 'verb', category: 'การทำงาน', th: 'จัดระเบียบ, จัดการ, จัดงาน', en: 'To arrange into a structured whole or coordinate an event.', exEn: 'He helped organize the annual charity run.', exTh: 'เขาช่วยจัดงานวิ่งการกุศลประจำปี', synonyms: ['arrange', 'coordinate', 'plan'], antonyms: ['disorganize', 'mess up'] },
+      // P
+      { id: 'patient', word: 'patient', ipa: '/ˈpeɪ.ʃənt/', pos: 'adjective', category: 'อารมณ์และนิสัย', th: 'อดทน, ใจเย็น', en: 'Able to accept or tolerate delays or problems without becoming annoyed.', exEn: 'Be patient; learning takes time.', exTh: 'ใจเย็น ๆ การเรียนรู้ต้องใช้เวลา', synonyms: ['calm', 'tolerant', 'composed'], antonyms: ['impatient', 'rushed'] },
+      { id: 'pattern', word: 'pattern', ipa: '/ˈpæt.ən/', pos: 'noun', category: 'วิชาการ', th: 'รูปแบบ, ลวดลาย, แบบแผน', en: 'A repeated decorative design or a regular way something happens.', exEn: 'I noticed a clear pattern in the monthly sales data.', exTh: 'ฉันสังเกตเห็นรูปแบบที่ชัดเจนในข้อมูลยอดขายรายเดือน', synonyms: ['design', 'trend', 'structure'], antonyms: ['chaos'] },
+      { id: 'perform', word: 'perform', ipa: '/pəˈfɔːm/', pos: 'verb', category: 'การกระทำ', th: 'แสดง, ปฏิบัติ, ทำงาน', en: 'To carry out an action, task, or present entertainment to an audience.', exEn: 'The band will perform live on Saturday night.', exTh: 'วงดนตรีจะขึ้นแสดงสดในคืนวันเสาร์', synonyms: ['execute', 'carry out', 'present'], antonyms: ['neglect', 'fail'] },
+      { id: 'polite', word: 'polite', ipa: '/pəˈlaɪt/', pos: 'adjective', category: 'การสื่อสาร', th: 'สุภาพ, มีมารยาท', en: 'Having or showing behavior that is respectful and considerate of others.', exEn: 'It is polite to say thank you.', exTh: 'การกล่าวขอบคุณเป็นมารยาทที่สุภาพ', synonyms: ['courteous', 'respectful', 'civil'], antonyms: ['rude', 'impolite'] },
+      { id: 'practical', word: 'practical', ipa: '/ˈpræk.tɪ.kəl/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'ใช้งานได้จริง, ปฏิบัติได้จริง', en: 'Likely to succeed or be effective in real circumstances.', exEn: 'She gave me some very practical advice.', exTh: 'เธอให้คำแนะนำที่ใช้ได้จริงมากแก่ฉัน', synonyms: ['useful', 'realistic', 'functional'], antonyms: ['impractical', 'unrealistic'] },
+      // Q
+      { id: 'quality', word: 'quality', ipa: '/ˈkwɒl.ə.ti/', pos: 'noun', category: 'การทำงาน', th: 'คุณภาพ, คุณสมบัติ', en: 'The standard of something as measured against other things of a similar kind.', exEn: 'We focus on quality over quantity.', exTh: 'เราให้ความสำคัญกับคุณภาพมากกว่าปริมาณ', synonyms: ['standard', 'grade', 'excellence'], antonyms: [] },
+      { id: 'question', word: 'question', ipa: '/ˈkwes.tʃən/', pos: 'noun', category: 'การสื่อสาร', th: 'คำถาม, ประเด็นข้อสงสัย', en: 'A sentence worded to elicit information.', exEn: 'Feel free to raise your hand if you have a question.', exTh: 'ยกมือถามได้ตลอดเลยหากมีคำถาม', synonyms: ['inquiry', 'query', 'issue'], antonyms: ['answer'] },
+      { id: 'quickly', word: 'quickly', ipa: '/ˈkwɪk.li/', pos: 'adverb', category: 'การกระทำ', th: 'อย่างรวดเร็ว', en: 'At a fast speed; rapidly.', exEn: 'She quickly finished her homework before dinner.', exTh: 'เธอทำการบ้านเสร็จอย่างรวดเร็วก่อนมื้อเย็น', synonyms: ['rapidly', 'fast', 'promptly'], antonyms: ['slowly'] },
+      { id: 'quiet', word: 'quiet', ipa: '/ˈkwaɪ.ət/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'เงียบ, เงียบสงบ', en: 'Making little or no noise.', exEn: 'The library is a quiet place to read.', exTh: 'ห้องสมุดเป็นสถานที่เงียบสงบเหมาะแก่การอ่านหนังสือ', synonyms: ['silent', 'calm', 'peaceful'], antonyms: ['loud', 'noisy'] },
+      { id: 'quote', word: 'quote', ipa: '/kwəʊt/', pos: 'verb', category: 'การสื่อสาร', th: 'อ้างอิงคำพูด, เสนอราคา', en: 'To repeat or copy out words from a text or speech.', exEn: 'He likes to quote famous philosophers.', exTh: 'เขาชอบอ้างอิงคำพูดของนักปรัชญาชื่อดัง', synonyms: ['cite', 'repeat', 'reference'], antonyms: [] },
+      // R
+      { id: 'recent', word: 'recent', ipa: '/ˈriː.sənt/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'ล่าสุด, เมื่อไม่นานมานี้', en: 'Having happened, begun, or been done not long ago.', exEn: 'According to a recent survey, remote work remains popular.', exTh: 'จากผลสำรวจล่าสุด การทำงานทางไกลยังคงได้รับความนิยม', synonyms: ['latest', 'new', 'fresh'], antonyms: ['old', 'ancient'] },
+      { id: 'recognize', word: 'recognize', ipa: '/ˈrek.əɡ.naɪz/', pos: 'verb', category: 'ชีวิตประจำวัน', th: 'จำได้, ยอมรับ, ตระหนักถึง', en: 'To identify someone or something from previous encounters.', exEn: 'I barely recognized him with his new haircut.', exTh: 'ฉันแทบจำเขาไม่ได้เลยกับทรงผมใหม่', synonyms: ['identify', 'recall', 'acknowledge'], antonyms: ['forget', 'ignore'] },
+      { id: 'reliable', word: 'reliable', ipa: '/rɪˈlaɪ.ə.bəl/', pos: 'adjective', category: 'การทำงาน', th: 'เชื่อถือได้, ไว้วางใจได้', en: 'Consistently good in quality or performance; able to be trusted.', exEn: 'We need a reliable internet connection for the meeting.', exTh: 'เราต้องการอินเทอร์เน็ตที่เสถียรและเชื่อถือได้สำหรับการประชุม', synonyms: ['dependable', 'trustworthy', 'steady'], antonyms: ['unreliable', 'undependable'] },
+      { id: 'remind', word: 'remind', ipa: '/rɪˈmaɪnd/', pos: 'verb', category: 'การสื่อสาร', th: 'เตือนความจำ, ทำให้คิดถึง', en: 'To cause someone to remember something or someone.', exEn: 'Please remind me to call the dentist tomorrow.', exTh: 'ช่วยเตือนฉันให้โทรหาหมอฟันพรุ่งนี้ด้วยนะ', synonyms: ['prompt', 'jog memory'], antonyms: [] },
+      { id: 'respect', word: 'respect', ipa: '/rɪˈspekt/', pos: 'noun', category: 'อารมณ์และนิสัย', th: 'ความเคารพ, การให้เกียรติ', en: 'A feeling of deep admiration or due regard for someone.', exEn: 'Mutual respect is the foundation of a good relationship.', exTh: 'การให้เกียรติซึ่งกันและกันเป็นรากฐานของความสัมพันธ์ที่ดี', synonyms: ['regard', 'admiration', 'honor'], antonyms: ['disrespect', 'contempt'] },
+      // S
+      { id: 'schedule', word: 'schedule', ipa: '/ˈʃedʒ.uːl/', pos: 'noun', category: 'การทำงาน', th: 'ตารางเวลา, กำหนดการ', en: 'A plan for carrying out a process or procedure with listed times.', exEn: 'Let me check my schedule for next Tuesday.', exTh: 'ขอฉันเช็กตารางเวลาวันอังคารหน้าก่อนนะ', synonyms: ['timetable', 'plan', 'agenda'], antonyms: [] },
+      { id: 'search', word: 'search', ipa: '/sɜːtʃ/', pos: 'verb', category: 'เทคโนโลยี', th: 'ค้นหา, สืบค้น', en: 'To try to find something by looking or otherwise seeking carefully.', exEn: 'Use the search bar to find any word quickly.', exTh: 'ใช้ช่องค้นหาเพื่อหาคำศัพท์ใดก็ได้ในทันที', synonyms: ['seek', 'look for', 'explore'], antonyms: ['ignore'] },
+      { id: 'similar', word: 'similar', ipa: '/ˈsɪm.ɪ.lər/', pos: 'adjective', category: 'วิชาการ', th: 'คล้ายคลึงกัน, เหมือนกัน', en: 'Resembling without being identical.', exEn: 'The two phones have very similar designs.', exTh: 'โทรศัพท์ทั้งสองเครื่องมีดีไซน์ที่คล้ายกันมาก', synonyms: ['alike', 'comparable', 'resembling'], antonyms: ['different', 'opposite'] },
+      { id: 'solution', word: 'solution', ipa: '/səˈluː.ʃən/', pos: 'noun', category: 'การทำงาน', th: 'ทางออก, วิธีแก้ปัญหา, สารละลาย', en: 'A means of solving a problem or dealing with a difficult situation.', exEn: 'We worked together to find a simple solution.', exTh: 'เราช่วยกันคิดหาทางออกที่เรียบง่าย', synonyms: ['answer', 'fix', 'resolution'], antonyms: ['problem', 'issue'] },
+      { id: 'support', word: 'support', ipa: '/səˈpɔːt/', pos: 'verb', category: 'การสื่อสาร', th: 'สนับสนุน, ช่วยเหลือ, ค้ำจุน', en: 'To give assistance, encouragement, or approval to someone.', exEn: 'Thank you for always supporting my ideas.', exTh: 'ขอบคุณที่คอยสนับสนุนไอเดียของฉันเสมอ', synonyms: ['assist', 'help', 'back'], antonyms: ['oppose', 'hinder'] },
+      // T
+      { id: 'target', word: 'target', ipa: '/ˈtɑː.ɡɪt/', pos: 'noun', category: 'การทำงาน', th: 'เป้าหมาย, เป้าประสงค์', en: 'An objective, goal, or result aimed at.', exEn: 'Our sales target for this quarter is higher than last year.', exTh: 'เป้าหมายยอดขายในไตรมาสนี้สูงกว่าปีที่แล้ว', synonyms: ['goal', 'objective', 'aim'], antonyms: [] },
+      { id: 'temporary', word: 'temporary', ipa: '/ˈtem.pər.ər.i/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'ชั่วคราว', en: 'Lasting for only a limited period of time; not permanent.', exEn: 'The road is closed for temporary repairs.', exTh: 'ถนนปิดชั่วคราวเพื่อทำการซ่อมแซม', synonyms: ['brief', 'short-term', 'provisional'], antonyms: ['permanent', 'lasting'] },
+      { id: 'though', word: 'though', ipa: '/ðəʊ/', pos: 'conjunction', category: 'การสื่อสาร', th: 'แม้ว่า, ถึงแม้', en: 'Despite the fact that; although.', exEn: 'He went jogging even though it was raining lightly.', exTh: 'เขาออกไปวิ่งจ็อกกิงแม้ว่าฝนจะตกปรอย ๆ', synonyms: ['although', 'even though'], antonyms: [] },
+      { id: 'translate', word: 'translate', ipa: '/trænsˈleɪt/', pos: 'verb', category: 'การสื่อสาร', th: 'แปลภาษา, แปลงความหมาย', en: 'To express the sense of words or text in another language.', exEn: 'Could you translate this sentence into Thai?', exTh: 'คุณช่วยแปลประโยคนี้เป็นภาษาไทยได้ไหม', synonyms: ['interpret', 'convert', 'render'], antonyms: [] },
+      { id: 'trust', word: 'trust', ipa: '/trʌst/', pos: 'noun', category: 'อารมณ์และนิสัย', th: 'ความไว้วางใจ, ความเชื่อใจ', en: 'Firm belief in the reliability, truth, or ability of someone.', exEn: 'Trust takes time to build.', exTh: 'ความไว้วางใจต้องใช้เวลาในการสร้าง', synonyms: ['faith', 'confidence', 'belief'], antonyms: ['distrust', 'doubt'] },
+      // U
+      { id: 'understand', word: 'understand', ipa: '/ˌʌn.dəˈstænd/', pos: 'verb', category: 'การสื่อสาร', th: 'เข้าใจ, ตระหนักรู้', en: 'To perceive the intended meaning of words, a language, or a situation.', exEn: 'Now I understand why the system slowed down.', exTh: 'ตอนนี้ฉันเข้าใจแล้วว่าทำไมระบบถึงทำงานช้าลง', synonyms: ['comprehend', 'grasp', 'follow'], antonyms: ['misunderstand', 'confuse'] },
+      { id: 'unique', word: 'unique', ipa: '/juːˈniːk/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'เป็นเอกลักษณ์, ไม่เหมือนใคร', en: 'Being the only one of its kind; unlike anything else.', exEn: 'Each handmade mug has a unique pattern.', exTh: 'แก้วเซรามิกทำมือแต่ละใบมีลวดลายที่เป็นเอกลักษณ์', synonyms: ['distinctive', 'singular', 'special'], antonyms: ['common', 'ordinary'] },
+      { id: 'unless', word: 'unless', ipa: '/ənˈles/', pos: 'conjunction', category: 'การสื่อสาร', th: 'เว้นแต่, ถ้าไม่', en: 'Except if (used to introduce the case in which a statement is not true).', exEn: 'We will eat outside unless it starts to rain.', exTh: 'เราจะกินข้าวข้างนอกเว้นแต่ฝนจะตก', synonyms: ['except if', 'if not'], antonyms: ['if'] },
+      { id: 'update', word: 'update', ipa: '/ʌpˈdeɪt/', pos: 'verb', category: 'เทคโนโลยี', th: 'อัปเดต, ปรับปรุงให้เป็นปัจจุบัน', en: 'To make something more modern or up to date.', exEn: 'Remember to update your software regularly.', exTh: 'อย่าลืมอัปเดตซอฟต์แวร์ของคุณเป็นประจำ', synonyms: ['refresh', 'renew', 'upgrade'], antonyms: [] },
+      { id: 'useful', word: 'useful', ipa: '/ˈjuːs.fəl/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'มีประโยชน์, ใช้การได้ดี', en: 'Able to be used for a practical purpose or in several ways.', exEn: 'This dictionary app is very useful for students.', exTh: 'แอปพจนานุกรมนี้มีประโยชน์มากสำหรับนักเรียน', synonyms: ['helpful', 'practical', 'handy'], antonyms: ['useless', 'unhelpful'] },
+      // V
+      { id: 'valuable', word: 'valuable', ipa: '/ˈvæl.jʊ.bəl/', pos: 'adjective', category: 'การทำงาน', th: 'มีค่า, ล้ำค่า, มีประโยชน์มาก', en: 'Worth a great deal of money or extremely useful and important.', exEn: 'She shared valuable feedback on our draft.', exTh: 'เธอให้ข้อเสนอแนะที่มีค่ามากต่อฉบับร่างของเรา', synonyms: ['precious', 'worthwhile', 'useful'], antonyms: ['worthless', 'trivial'] },
+      { id: 'variety', word: 'variety', ipa: '/vəˈraɪ.ə.ti/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'ความหลากหลาย, ชนิดต่าง ๆ', en: 'The quality or state of being different or diverse.', exEn: 'The café offers a wide variety of teas.', exTh: 'คาเฟ่แห่งนี้มีชาให้เลือกหลากหลายชนิด', synonyms: ['diversity', 'range', 'selection'], antonyms: ['uniformity'] },
+      { id: 'verify', word: 'verify', ipa: '/ˈver.ɪ.faɪ/', pos: 'verb', category: 'วิชาการ', th: 'ตรวจสอบยืนยัน, พิสูจน์ความถูกต้อง', en: 'To make sure or demonstrate that something is true, accurate, or justified.', exEn: 'Always verify your sources before sharing news.', exTh: 'ตรวจสอบแหล่งข้อมูลให้แน่ใจเสมอก่อนแชร์ข่าว', synonyms: ['confirm', 'validate', 'check'], antonyms: ['disprove', 'ignore'] },
+      { id: 'view', word: 'view', ipa: '/vjuː/', pos: 'noun', category: 'การเดินทาง', th: 'ทิวทัศน์, มุมมอง, ความคิดเห็น', en: 'The ability to see something or a particular attitude toward something.', exEn: 'The balcony has a stunning view of the mountains.', exTh: 'ระเบียงมีวิวภูเขาที่สวยงามมาก', synonyms: ['sight', 'perspective', 'opinion'], antonyms: [] },
+      { id: 'vivid', word: 'vivid', ipa: '/ˈvɪv.ɪd/', pos: 'adjective', category: 'ธรรมชาติ', th: 'ชัดเจน, สดใส, มีชีวิตชีวา', en: 'Producing powerful feelings or strong, clear images in the mind.', exEn: 'The sunset painted the sky in vivid shades of orange.', exTh: 'พระอาทิตย์ตกแต่งแต้มท้องฟ้าด้วยสีส้มสดใส', synonyms: ['bright', 'vibrant', 'clear'], antonyms: ['dull', 'faded'] },
+      // W
+      { id: 'warmth', word: 'warmth', ipa: '/wɔːmθ/', pos: 'noun', category: 'อารมณ์และนิสัย', th: 'ความอบอุ่น, ความเป็นมิตร', en: 'The quality or sensation of being warm or showing affection.', exEn: 'They welcomed us with genuine warmth.', exTh: 'พวกเขาต้อนรับเราด้วยความอบอุ่นอย่างแท้จริง', synonyms: ['affection', 'kindness', 'heat'], antonyms: ['coldness'] },
+      { id: 'weather', word: 'weather', ipa: '/ˈweð.ər/', pos: 'noun', category: 'ธรรมชาติ', th: 'สภาพอากาศ', en: 'The state of the atmosphere at a particular place and time.', exEn: 'Check the weather before leaving for the hike.', exTh: 'เช็กสภาพอากาศก่อนออกเดินทางไปเดินป่า', synonyms: ['climate', 'conditions'], antonyms: [] },
+      { id: 'within', word: 'within', ipa: '/wɪˈðɪn/', pos: 'preposition', category: 'ชีวิตประจำวัน', th: 'ภายใน', en: 'Inside the range, time, or area of something.', exEn: 'We will reply to your email within two business days.', exTh: 'เราจะตอบกลับอีเมลของคุณภายในสองวันทำการ', synonyms: ['inside', 'in'], antonyms: ['outside', 'beyond'] },
+      { id: 'wonder', word: 'wonder', ipa: '/ˈwʌn.dər/', pos: 'verb', category: 'อารมณ์และนิสัย', th: 'สงสัย, ประหลาดใจ, ใคร่รู้', en: 'To desire or be curious to know something.', exEn: 'I wonder what the weather will be like tomorrow.', exTh: 'ฉันสงสัยว่าพรุ่งนี้อากาศจะเป็นอย่างไร', synonyms: ['ponder', 'question', 'marvel'], antonyms: [] },
+      { id: 'worth', word: 'worth', ipa: '/wɜːθ/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'คุ้มค่า, มีมูลค่า', en: 'Having a value equal to; deserving of effort or time.', exEn: 'The museum is definitely worth a visit.', exTh: 'พิพิธภัณฑ์นี้คุ้มค่าแก่การไปเยี่ยมชมอย่างแน่นอน', synonyms: ['deserving', 'valuable'], antonyms: ['worthless'] },
+      // X
+      { id: 'x-ray', word: 'X-ray', ipa: '/ˈeks.reɪ/', pos: 'noun', category: 'เทคโนโลยี', th: 'รังสีเอกซ์, ภาพเอกซเรย์', en: 'A form of electromagnetic radiation used to take images inside the body.', exEn: 'The doctor ordered an X-ray of his ankle.', exTh: 'แพทย์สั่งให้เอกซเรย์ข้อเท้าของเขา', synonyms: ['radiograph', 'scan'], antonyms: [] },
+      { id: 'xenophobia', word: 'xenophobia', ipa: '/ˌzen.əˈfəʊ.bi.ə/', pos: 'noun', category: 'วิชาการ', th: 'ความกลัวหรืออคติต่อคนต่างชาติ', en: 'Dislike of or prejudice against people from other countries.', exEn: 'Education helps reduce xenophobia and build empathy.', exTh: 'การศึกษาช่วยลดอคติต่อคนต่างชาติและสร้างความเห็นอกเห็นใจ', synonyms: ['prejudice', 'intolerance'], antonyms: ['acceptance', 'tolerance'] },
+      { id: 'xerox', word: 'xerox', ipa: '/ˈzɪə.rɒks/', pos: 'verb', category: 'การทำงาน', th: 'ถ่ายเอกสาร', en: 'To make a photocopy of a document.', exEn: 'Please xerox two copies of this contract.', exTh: 'กรุณาถ่ายเอกสารสัญญานี้จำนวนสองชุด', synonyms: ['photocopy', 'copy', 'duplicate'], antonyms: [] },
+      { id: 'xylophone', word: 'xylophone', ipa: '/ˈzaɪ.lə.fəʊn/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'ระนาดฝรั่ง (ไซโลโฟน)', en: 'A musical instrument played by striking wooden bars with mallets.', exEn: 'She learned to play a simple melody on the xylophone.', exTh: 'เธอหัดเล่นทำนองง่าย ๆ บนไซโลโฟน', synonyms: ['marimba'], antonyms: [] },
+      { id: 'xenon', word: 'xenon', ipa: '/ˈzen.ɒn/', pos: 'noun', category: 'วิชาการ', th: 'ก๊าซซีนอน (ธาตุเคมี)', en: 'A colorless, dense, odorless noble gas found in the atmosphere.', exEn: 'Xenon is used in certain high-intensity lamps.', exTh: 'ก๊าซซีนอนถูกนำมาใช้ในหลอดไฟความเข้มสูงบางชนิด', synonyms: [], antonyms: [] },
+      // Y
+      { id: 'yearn', word: 'yearn', ipa: '/jɜːn/', pos: 'verb', category: 'อารมณ์และนิสัย', th: 'โหยหา, ปรารถนาอย่างแรงกล้า', en: 'To have an intense feeling of longing for something.', exEn: 'After months abroad, he yearned for home-cooked food.', exTh: 'หลังจากอยู่ต่างประเทศหลายเดือน เขาโหยหาอาหารทำเองที่บ้าน', synonyms: ['long', 'crave', 'desire'], antonyms: ['dislike', 'avoid'] },
+      { id: 'yield', word: 'yield', ipa: '/jiːld/', pos: 'verb', category: 'การทำงาน', th: 'ให้ผลผลิต, ยอมจำนน, ให้ทาง', en: 'To produce or provide a result; to give way.', exEn: 'Good research will yield better decisions.', exTh: 'การวิจัยที่ดีจะนำไปสู่การตัดสินใจที่ดีขึ้น', synonyms: ['produce', 'generate', 'surrender'], antonyms: ['resist', 'withhold'] },
+      { id: 'youth', word: 'youth', ipa: '/juːθ/', pos: 'noun', category: 'ชีวิตประจำวัน', th: 'วัยเยาว์, เยาวชน', en: 'The period between childhood and adult age.', exEn: 'Programs for local youth teach coding and teamwork.', exTh: 'โครงการสำหรับเยาวชนในพื้นที่สอนการเขียนโค้ดและการทำงานเป็นทีม', synonyms: ['adolescence', 'young people'], antonyms: ['old age'] },
+      { id: 'yearly', word: 'yearly', ipa: '/ˈjɪə.li/', pos: 'adjective', category: 'ชีวิตประจำวัน', th: 'ประจำปี, ทุกปี', en: 'Happening or produced once a year.', exEn: 'We schedule a yearly health checkup every January.', exTh: 'เรานัดตรวจสุขภาพประจำปีทุกเดือนมกราคม', synonyms: ['annual', 'per annum'], antonyms: ['daily', 'monthly'] },
+      { id: 'yet', word: 'yet', ipa: '/jet/', pos: 'adverb', category: 'การสื่อสาร', th: 'ยัง, แต่ทว่า', en: 'Up until the present time; nevertheless.', exEn: 'Have you finished reading the chapter yet?', exTh: 'คุณอ่านบทนั้นจบหรือยัง', synonyms: ['still', 'so far', 'however'], antonyms: ['already'] },
+      // Z
+      { id: 'zeal', word: 'zeal', ipa: '/ziːl/', pos: 'noun', category: 'อารมณ์และนิสัย', th: 'ความกระตือรือร้นอย่างแรงกล้า', en: 'Great energy or enthusiasm in pursuit of a cause or objective.', exEn: 'She approached the new project with remarkable zeal.', exTh: 'เธอทุ่มเทให้กับโครงการใหม่ด้วยความกระตือรือร้นที่น่าชื่นชม', synonyms: ['passion', 'enthusiasm', 'eagerness'], antonyms: ['apathy', 'indifference'] },
+      { id: 'zero', word: 'zero', ipa: '/ˈzɪə.rəʊ/', pos: 'noun', category: 'วิชาการ', th: 'ศูนย์, ไม่มีเลย', en: 'The numerical value 0; no quantity or number.', exEn: 'Temperatures dropped to zero during the night.', exTh: 'อุณหภูมิลดลงถึงศูนย์องศาในเวลากลางคืน', synonyms: ['nothing', 'nil', 'nought'], antonyms: [] },
+      { id: 'zone', word: 'zone', ipa: '/zəʊn/', pos: 'noun', category: 'การเดินทาง', th: 'เขต, โซน, พื้นที่', en: 'An area or stretch of land having a particular characteristic or use.', exEn: 'Please park only inside the designated zone.', exTh: 'กรุณาจอดรถเฉพาะในเขตที่กำหนดไว้เท่านั้น', synonyms: ['area', 'region', 'sector'], antonyms: [] },
+      { id: 'zoom', word: 'zoom', ipa: '/zuːm/', pos: 'verb', category: 'เทคโนโลยี', th: 'ขยายภาพ, เคลื่อนที่อย่างรวดเร็ว', en: 'To move very quickly or magnify an image smoothly.', exEn: 'You can zoom in on the map to see street names.', exTh: 'คุณสามารถซูมขยายแผนที่เพื่อดูชื่อถนนได้', synonyms: ['magnify', 'speed', 'enlarge'], antonyms: ['shrink'] },
+      { id: 'zenith', word: 'zenith', ipa: '/ˈzen.ɪθ/', pos: 'noun', category: 'ธรรมชาติ', th: 'จุดสูงสุด, จุดรุ่งโรจน์สุดขีด', en: 'The time at which something is most powerful or successful.', exEn: 'The sun reached its zenith at noon.', exTh: 'ดวงอาทิตย์ขึ้นสู่จุดสูงสุดบนท้องฟ้าในตอนเที่ยง', synonyms: ['peak', 'summit', 'pinnacle'], antonyms: ['bottom', 'nadir'] }
+    ];
+
+    const STORAGE_KEY_CUSTOM = 'en_th_dict_custom_words_v1';
+    const STORAGE_KEY_FAVS = 'en_th_dict_favorites_v1';
+    const STORAGE_KEY_THEME = 'en_th_dict_theme_v1';
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    // App State
+    const state = {
+      activeTab: 'alphabet', // 'alphabet' | 'grammar' | 'dictionary' | 'favorites' | 'flashcards' | 'quiz' | 'lesson'
+      alphabetFilter: 'all',
+      blendingFilter: 'all',
+      search: '',
+      letter: 'ALL',
+      pos: 'all',
+      category: 'all',
+      level: 'all',
+      accent: 'en-US',
+      quizSource: 'all',
+      quizDirection: 'en-th',
+      quizQuestions: [],
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: null,
+      lessonLevel: 'all',
+      lessonCategory: 'all',
+      lessonMode: 'full',
+      customWords: safeGetJSON(STORAGE_KEY_CUSTOM, []),
+      favorites: new Set(safeGetJSON(STORAGE_KEY_FAVS, ['abandon', 'curious', 'opportunity'])),
+      selectedId: null,
+      flashcardSource: 'all',
+      flashcardOrder: [],
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      onlineLoading: false,
+      onlineResult: null,
+      onlineError: null,
+    };
+
+    const ADVANCED_IDS = new Set(['abandon', 'xenophobia', 'xenon', 'zenith', 'yearn', 'zeal', 'verify', 'justify', 'harmony', 'vivid', 'genuine', 'temporary', 'yield']);
+    const BASIC_IDS = new Set(['ability', 'abroad', 'brave', 'brief', 'build', 'calm', 'decide', 'detail', 'focus', 'guide', 'habit', 'honest', 'imagine', 'include', 'journey', 'joy', 'keep', 'key', 'language', 'limit', 'listen', 'local', 'manage', 'meaning', 'memory', 'modern', 'nature', 'necessary', 'notice', 'novel', 'offer', 'polite', 'quality', 'question', 'quickly', 'quiet', 'recent', 'remind', 'respect', 'schedule', 'search', 'similar', 'support', 'target', 'translate', 'trust', 'understand', 'update', 'useful', 'view', 'weather', 'within', 'wonder', 'worth', 'x-ray', 'yearly', 'yet', 'zero', 'zone', 'zoom']);
+
+    function getWordLevel(item) {
+      if (item.level) return item.level;
+      if (ADVANCED_IDS.has(item.id)) return 'C1-C2';
+      if (BASIC_IDS.has(item.id)) return 'A1-A2';
+      return 'B1-B2';
+    }
+
+    function levelBadgeClass(level) {
+      if (level === 'A1-A2') return 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300';
+      if (level === 'C1-C2') return 'bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300';
+      return 'bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300';
+    }
+
+    function getTeachingTip(item) {
+      const tips = {
+        noun: 'คำนาม (noun) ใช้เป็นประธานหรือกรรมของประโยค ลองสังเกตว่าใช้เป็นเอกพจน์ (a/an/the) หรือพหูพจน์ (-s/-es) ในประโยคตัวอย่าง',
+        verb: 'คำกริยา (verb) แสดงการกระทำหรือสภาพ ฝึกผันรูป V1–V2–V3 และลองแต่งประโยคของตัวเองอย่างน้อย 1 ประโยค',
+        adjective: 'คำคุณศัพท์ (adjective) ใช้ขยายคำนาม มักวางหน้าคำนามหรือหลัง linking verb เช่น is / am / are / seem',
+        adverb: 'คำกริยาวิเศษณ์ (adverb) ใช้ขยายกริยา คุณศัพท์ หรือประโยคทั้งประโยค เพื่อบอกลักษณะ เวลา หรือความถี่',
+        preposition: 'คำบุพบท (preposition) ใช้เชื่อมคำนามหรือคำสรรพนามกับส่วนอื่นของประโยค ควรจำควบคู่กับวลีที่ใช้บ่อย',
+        conjunction: 'คำสันธาน (conjunction) ใช้เชื่อมคำ วลี หรือประโยคเข้าด้วยกัน สังเกตความหมายว่าเป็นการเสริมหรือขัดแย้งกัน',
+      };
+      return tips[item.pos] || 'ฝึกอ่านออกเสียงตามพร้อมจำประโยคตัวอย่างเพื่อให้ใช้งานได้จริงในชีวิตประจำวัน';
+    }
+
+    function getAllWords() {
+      return [...state.customWords, ...BASE_WORDS].sort((a, b) =>
+        a.word.toLowerCase().localeCompare(b.word.toLowerCase())
+      );
+    }
+
+    function getFilteredWords() {
+      const q = state.search.trim().toLowerCase();
+      const words = getAllWords();
+      return words.filter((item) => {
+        if (state.activeTab === 'favorites' && !state.favorites.has(item.id)) return false;
+        if (state.letter !== 'ALL' && !item.word.toUpperCase().startsWith(state.letter)) return false;
+        if (state.pos !== 'all' && item.pos !== state.pos) return false;
+        if (state.category !== 'all' && item.category !== state.category) return false;
+        if (state.level !== 'all' && getWordLevel(item) !== state.level) return false;
+        if (q) {
+          const hay = [
+            item.word,
+            item.th,
+            item.en,
+            item.category,
+            ...(item.synonyms || []),
+            ...(item.antonyms || []),
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับการออกเสียง');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = state.accent;
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('คัดลอกแล้ว')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกแล้ว');
+      } catch {
+        showToast('ไม่สามารถคัดลอกได้');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function posLabel(pos) {
+      const map = {
+        noun: 'คำนาม',
+        verb: 'คำกริยา',
+        adjective: 'คำคุณศัพท์',
+        adverb: 'คำกริยาวิเศษณ์',
+        preposition: 'คำบุพบท',
+        conjunction: 'คำสันธาน',
+      };
+      return map[pos] || pos;
+    }
+
+    function renderTheme() {
+      const saved = safeGetJSON(STORAGE_KEY_THEME, 'light');
+      const isDark = saved === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      safeSetJSON(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function renderCategories() {
+      const sel = document.getElementById('categoryFilter');
+      const current = state.category;
+      const cats = Array.from(new Set(getAllWords().map((w) => w.category).filter(Boolean))).sort();
+      sel.innerHTML = `<option value="all">ทุกหมวดหมู่</option>` +
+        cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      sel.value = cats.includes(current) ? current : 'all';
+    }
+
+    function renderAlphaBar() {
+      const bar = document.getElementById('alphaBar');
+      const letters = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+      const existingSet = new Set(getAllWords().map((w) => w.word[0].toUpperCase()));
+      bar.innerHTML = letters.map((lt) => {
+        const active = state.letter === lt;
+        const hasWords = lt === 'ALL' || existingSet.has(lt);
+        return `<button type="button" data-letter="${lt}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition cursor-pointer ${
+          active
+            ? 'bg-indigo-600 text-white shadow-xs'
+            : hasWords
+              ? 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+              : 'text-slate-300 dark:text-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+        }">${lt === 'ALL' ? 'ทั้งหมด' : lt}</button>`;
+      }).join('');
+      bar.querySelectorAll('button[data-letter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.letter = btn.dataset.letter;
+          render();
+        });
+      });
+    }
+
+    function getWordOfTheDay() {
+      const list = BASE_WORDS;
+      const now = new Date();
+      const seed = now.getFullYear() * 1000 + (now.getMonth() + 1) * 32 + now.getDate();
+      return list[seed % list.length];
+    }
+
+    function renderWotd() {
+      const w = getWordOfTheDay();
+      document.getElementById('wotdWord').textContent = w.word;
+      document.getElementById('wotdIpa').textContent = w.ipa || '';
+      document.getElementById('wotdThai').textContent = w.th;
+      document.getElementById('wotdCard').onclick = (e) => {
+        if (e.target.closest('#wotdSpeakBtn')) return;
+        state.activeTab = 'dictionary';
+        state.letter = 'ALL';
+        state.pos = 'all';
+        state.category = 'all';
+        state.search = '';
+        state.selectedId = w.id;
+        document.getElementById('searchInput').value = '';
+        render();
+      };
+      document.getElementById('wotdSpeakBtn').onclick = (e) => {
+        e.stopPropagation();
+        speakText(w.word);
+      };
+    }
+
+    function renderOnlineResult() {
+      const box = document.getElementById('onlineResultContainer');
+      if (state.onlineLoading) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-indigo-200 dark:border-indigo-900 p-4 flex items-center gap-3 text-sm text-indigo-700 dark:text-indigo-300">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+            <span>กำลังค้นหาคำศัพท์ออนไลน์จาก Free Dictionary API...</span>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      if (state.onlineError) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="bg-amber-50 dark:bg-amber-950/40 rounded-2xl border border-amber-200 dark:border-amber-800 p-4 flex items-start justify-between gap-3 text-sm text-amber-800 dark:text-amber-200">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+              <span>${escapeHtml(state.onlineError)}</span>
+            </div>
+            <button id="dismissOnlineBtn" type="button" class="p-1 rounded-lg hover:bg-amber-100 dark:hover:bg-amber-900 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>`;
+        document.getElementById('dismissOnlineBtn').onclick = () => {
+          state.onlineError = null;
+          renderOnlineResult();
+        };
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      if (!state.onlineResult) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const r = state.onlineResult;
+      const meaningsHtml = r.meanings.map((m) => `
+        <div class="space-y-1.5">
+          <span class="inline-block text-[11px] font-semibold uppercase px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHtml(m.partOfSpeech)}</span>
+          <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-200 list-disc pl-5">
+            ${m.definitions.slice(0, 3).map((d) => `
+              <li>
+                <span>${escapeHtml(d.definition)}</span>
+                ${d.example ? `<p class="text-xs text-slate-500 dark:text-slate-400 italic mt-0.5">"${escapeHtml(d.example)}"</p>` : ''}
+              </li>`).join('')}
+          </ul>
+          ${m.synonyms && m.synonyms.length ? `<div class="text-xs text-slate-500 dark:text-slate-400 pt-1">คำเหมือน: ${m.synonyms.slice(0, 6).map((s) => `<button type="button" data-online-jump="${escapeHtml(s)}" class="text-indigo-600 dark:text-indigo-400 hover:underline mr-1.5 cursor-pointer">${escapeHtml(s)}</button>`).join('')}</div>` : ''}
+        </div>
+      `).join('');
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-indigo-200 dark:border-indigo-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">ผลลัพธ์จากพจนานุกรมออนไลน์</span>
+              <div class="flex items-baseline gap-2.5 flex-wrap mt-0.5">
+                <h3 class="text-2xl font-bold">${escapeHtml(r.word)}</h3>
+                ${r.phonetic ? `<span class="text-sm font-mono text-slate-500 dark:text-slate-400">${escapeHtml(r.phonetic)}</span>` : ''}
+                <button id="onlineSpeakBtn" type="button" class="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 cursor-pointer" title="ฟังเสียงอ่าน">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="saveOnlineWordBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>เพิ่มเข้าคลัง</span>
+              </button>
+              <button id="dismissOnlineBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div class="space-y-3 pt-1">${meaningsHtml}</div>
+        </div>`;
+
+      document.getElementById('onlineSpeakBtn').onclick = () => speakText(r.word);
+      document.getElementById('dismissOnlineBtn').onclick = () => {
+        state.onlineResult = null;
+        renderOnlineResult();
+      };
+      document.getElementById('saveOnlineWordBtn').onclick = () => {
+        const firstM = r.meanings[0] || {};
+        const firstD = (firstM.definitions && firstM.definitions[0]) || {};
+        openAddModalWithPrefill({
+          word: r.word,
+          ipa: r.phonetic || '',
+          pos: ['noun', 'verb', 'adjective', 'adverb', 'preposition', 'conjunction'].includes(firstM.partOfSpeech) ? firstM.partOfSpeech : 'noun',
+          en: firstD.definition || '',
+          exEn: firstD.example || '',
+          synonyms: (firstM.synonyms || []).slice(0, 5).join(', '),
+          antonyms: (firstM.antonyms || []).slice(0, 5).join(', '),
+        });
+      };
+      box.querySelectorAll('button[data-online-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const w = btn.dataset.onlineJump;
+          document.getElementById('searchInput').value = w;
+          state.search = w;
+          lookupOnline(w);
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function lookupOnline(wordQuery) {
+      const q = (wordQuery || state.search).trim();
+      if (!q) {
+        showToast('กรุณาพิมพ์คำศัพท์ภาษาอังกฤษที่ต้องการค้นหาออนไลน์');
+        return;
+      }
+      state.onlineLoading = true;
+      state.onlineError = null;
+      state.onlineResult = null;
+      renderOnlineResult();
+      try {
+        const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(q)}`);
+        if (!resp.ok) {
+          throw new Error(resp.status === 404 ? `ไม่พบคำว่า "${q}" ในพจนานุกรมออนไลน์` : 'ไม่สามารถเชื่อมต่อบริการพจนานุกรมออนไลน์ได้');
+        }
+        const data = await resp.json();
+        const entry = Array.isArray(data) ? data[0] : null;
+        if (!entry) throw new Error(`ไม่พบข้อมูลคำว่า "${q}"`);
+        const phonetic = entry.phonetic || ((entry.phonetics || []).find((p) => p.text) || {}).text || '';
+        state.onlineResult = {
+          word: entry.word,
+          phonetic,
+          meanings: entry.meanings || [],
+        };
+      } catch (err) {
+        state.onlineError = err && err.message ? err.message : 'ไม่สามารถเชื่อมต่อพจนานุกรมออนไลน์ได้';
+      } finally {
+        state.onlineLoading = false;
+        renderOnlineResult();
+      }
+    }
+
+    function renderWordList(filtered) {
+      const listEl = document.getElementById('wordList');
+      const countEl = document.getElementById('resultCount');
+      const headingEl = document.getElementById('listHeading');
+      headingEl.textContent = state.activeTab === 'favorites' ? 'คำศัพท์ที่บันทึกไว้' : 'รายการคำศัพท์';
+      countEl.textContent = `${filtered.length} คำ`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center space-y-2.5">
+            <i data-lucide="search-x" class="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto"></i>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              ${state.activeTab === 'favorites' ? 'ยังไม่มีคำศัพท์ที่บันทึกไว้' : 'ไม่พบคำศัพท์ในคลังออฟไลน์ที่ตรงกับการค้นหา'}
+            </p>
+            ${state.search.trim() ? `
+              <button id="emptyOnlineBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer">
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                <span>ค้นหา "${escapeHtml(state.search.trim())}" ออนไลน์</span>
+              </button>` : ''}
+          </div>`;
+        const eBtn = document.getElementById('emptyOnlineBtn');
+        if (eBtn) eBtn.onclick = () => lookupOnline(state.search.trim());
+        return;
+      }
+
+      if (!state.selectedId || !filtered.some((w) => w.id === state.selectedId)) {
+        state.selectedId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const active = item.id === state.selectedId;
+        const fav = state.favorites.has(item.id);
+        return `
+          <button type="button" data-id="${escapeHtml(item.id)}" class="w-full text-left px-4 py-3 flex items-start justify-between gap-2 transition cursor-pointer ${
+            active
+              ? 'bg-indigo-50 dark:bg-indigo-950/60 border-l-4 border-indigo-600'
+              : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 border-l-4 border-transparent'
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-semibold text-sm ${active ? 'text-indigo-700 dark:text-indigo-300' : ''}">${escapeHtml(item.word)}</span>
+                <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(item.pos)}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${levelBadgeClass(getWordLevel(item))}">${escapeHtml(getWordLevel(item))}</span>
+                ${item.isCustom ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">เพิ่มเอง</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(item.th)}</p>
+            </div>
+            ${fav ? `<i data-lucide="bookmark" class="w-4 h-4 text-amber-500 fill-amber-500 shrink-0 mt-0.5"></i>` : ''}
+          </button>`;
+      }).join('');
+
+      listEl.querySelectorAll('button[data-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedId = btn.dataset.id;
+          renderWordList(filtered);
+          renderWordDetail(filtered);
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+    }
+
+    function renderWordDetail(filtered) {
+      const panel = document.getElementById('wordDetailPanel');
+      const item = filtered.find((w) => w.id === state.selectedId);
+      if (!item) {
+        panel.innerHTML = `
+          <div class="py-12 text-center text-slate-400 dark:text-slate-500 space-y-2">
+            <i data-lucide="book-open" class="w-10 h-10 mx-auto opacity-50"></i>
+            <p class="text-sm">เลือกคำศัพท์ทางด้านซ้ายเพื่อดูความหมายและตัวอย่าง</p>
+          </div>`;
+        return;
+      }
+
+      const isFav = state.favorites.has(item.id);
+      const synonyms = item.synonyms || [];
+      const antonyms = item.antonyms || [];
+
+      panel.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-3xl font-bold tracking-tight">${escapeHtml(item.word)}</h2>
+                <button id="detailSpeakBtn" type="button" title="ฟังเสียงอ่าน" class="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition cursor-pointer">
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap mt-2">
+                ${item.ipa ? `<span class="text-sm font-mono text-slate-500 dark:text-slate-400">${escapeHtml(item.ipa)}</span>` : ''}
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHtml(posLabel(item.pos))} (${escapeHtml(item.pos)})</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(item.category || 'ทั่วไป')}</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${levelBadgeClass(getWordLevel(item))}">CEFR ${escapeHtml(getWordLevel(item))}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="detailFavBtn" type="button" title="${isFav ? 'นำออกจากที่บันทึก' : 'บันทึกคำศัพท์'}" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isFav ? 'text-amber-500 fill-amber-500' : ''}"></i>
+              </button>
+              <button id="detailCopyBtn" type="button" title="คัดลอกคำศัพท์และความหมาย" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+              ${item.isCustom ? `
+                <button id="detailDeleteBtn" type="button" title="ลบคำศัพท์ที่เพิ่มเอง" class="p-2 rounded-xl border border-rose-200 dark:border-rose-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950 transition cursor-pointer">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>` : ''}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 space-y-1">
+            <p class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">ความหมายภาษาไทย</p>
+            <p class="text-lg font-semibold text-slate-900 dark:text-slate-100">${escapeHtml(item.th)}</p>
+          </div>
+
+          ${item.en ? `
+            <div class="space-y-1">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">คำนิยามภาษาอังกฤษ</h4>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(item.en)}</p>
+            </div>` : ''}
+
+          ${(item.exEn || item.exTh) ? `
+            <div class="space-y-1.5">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">ประโยคตัวอย่าง</h4>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
+                ${item.exEn ? `
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="text-sm italic text-slate-800 dark:text-slate-100">"${escapeHtml(item.exEn)}"</p>
+                    <button id="exSpeakBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-indigo-600 shrink-0 cursor-pointer" title="ฟังประโยคตัวอย่าง">
+                      <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>` : ''}
+                ${item.exTh ? `<p class="text-xs text-slate-600 dark:text-slate-400">${escapeHtml(item.exTh)}</p>` : ''}
+              </div>
+            </div>` : ''}
+
+          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 space-y-1">
+            <p class="text-xs font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+              <span>เกร็ดการเรียนรู้และการนำไปใช้</span>
+            </p>
+            <p class="text-xs leading-relaxed text-amber-900/90 dark:text-amber-100/80">${escapeHtml(getTeachingTip(item))}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">คำเหมือน (Synonyms)</h4>
+              ${synonyms.length ? `<div class="flex flex-wrap gap-1.5">${synonyms.map((s) => `<button type="button" data-jump-word="${escapeHtml(s)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-medium hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer">${escapeHtml(s)}</button>`).join('')}</div>` : `<p class="text-xs text-slate-400">—</p>`}
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">คำตรงข้าม (Antonyms)</h4>
+              ${antonyms.length ? `<div class="flex flex-wrap gap-1.5">${antonyms.map((a) => `<button type="button" data-jump-word="${escapeHtml(a)}" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-medium hover:bg-rose-100 dark:hover:bg-rose-900/60 transition cursor-pointer">${escapeHtml(a)}</button>`).join('')}</div>` : `<p class="text-xs text-slate-400">—</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detailSpeakBtn').onclick = () => speakText(item.word);
+      const exBtn = document.getElementById('exSpeakBtn');
+      if (exBtn) exBtn.onclick = () => speakText(item.exEn);
+      document.getElementById('detailFavBtn').onclick = () => {
+        if (state.favorites.has(item.id)) {
+          state.favorites.delete(item.id);
+          showToast('นำออกจากรายการที่บันทึกแล้ว');
+        } else {
+          state.favorites.add(item.id);
+          showToast('บันทึกคำศัพท์แล้ว');
+        }
+        safeSetJSON(STORAGE_KEY_FAVS, Array.from(state.favorites));
+        render();
+      };
+      document.getElementById('detailCopyBtn').onclick = () => {
+        const text = `${item.word} ${item.ipa || ''} (${item.pos})\n${item.th}${item.en ? '\n' + item.en : ''}`;
+        copyText(text);
+      };
+      const delBtn = document.getElementById('detailDeleteBtn');
+      if (delBtn) {
+        delBtn.onclick = () => {
+          state.customWords = state.customWords.filter((w) => w.id !== item.id);
+          state.favorites.delete(item.id);
+          safeSetJSON(STORAGE_KEY_CUSTOM, state.customWords);
+          safeSetJSON(STORAGE_KEY_FAVS, Array.from(state.favorites));
+          state.selectedId = null;
+          showToast('ลบคำศัพท์แล้ว');
+          render();
+        };
+      }
+      panel.querySelectorAll('button[data-jump-word]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.jumpWord;
+          const match = getAllWords().find((w) => w.word.toLowerCase() === target.toLowerCase());
+          if (match) {
+            state.activeTab = 'dictionary';
+            state.letter = 'ALL';
+            state.pos = 'all';
+            state.category = 'all';
+            state.search = '';
+            document.getElementById('searchInput').value = '';
+            state.selectedId = match.id;
+            render();
+          } else {
+            document.getElementById('searchInput').value = target;
+            state.search = target;
+            render();
+            lookupOnline(target);
+          }
+        });
+      });
+    }
+
+    function getFlashcardDeck() {
+      const pool = state.flashcardSource === 'favorites'
+        ? getAllWords().filter((w) => state.favorites.has(w.id))
+        : getAllWords();
+      return pool;
+    }
+
+    function syncFlashcardOrder() {
+      const deck = getFlashcardDeck();
+      const ids = deck.map((w) => w.id);
+      if (state.flashcardOrder.length !== ids.length || !state.flashcardOrder.every((id) => ids.includes(id))) {
+        state.flashcardOrder = ids;
+        state.flashcardIndex = 0;
+        state.flashcardFlipped = false;
+      }
+    }
+
+    function renderFlashcards() {
+      syncFlashcardOrder();
+      const area = document.getElementById('flashcardArea');
+      const progress = document.getElementById('flashcardProgress');
+      const total = state.flashcardOrder.length;
+      if (!total) {
+        progress.textContent = '0 / 0';
+        area.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-2">
+            <i data-lucide="layers" class="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto"></i>
+            <p class="text-sm text-slate-500 dark:text-slate-400">ยังไม่มีคำศัพท์ในชุดแฟลชการ์ดนี้ ลองบันทึกคำศัพท์ก่อนนะ</p>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const currentId = state.flashcardOrder[state.flashcardIndex];
+      const item = getAllWords().find((w) => w.id === currentId);
+      progress.textContent = `${state.flashcardIndex + 1} / ${total}`;
+
+      area.innerHTML = `
+        <div class="space-y-4">
+          <div id="flashcardFlipWrap" class="perspective cursor-pointer select-none">
+            <div class="flip-inner relative w-full h-72 sm:h-80 ${state.flashcardFlipped ? 'is-flipped' : ''}">
+              <!-- Front -->
+              <div class="flip-face absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-3">
+                <span class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHtml(item.pos)}</span>
+                <h2 class="text-4xl font-bold tracking-tight">${escapeHtml(item.word)}</h2>
+                <p class="text-sm font-mono text-slate-500 dark:text-slate-400">${escapeHtml(item.ipa || '')}</p>
+                <button id="fcSpeakBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium cursor-pointer">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  <span>ฟังเสียง</span>
+                </button>
+                <p class="text-xs text-slate-400 mt-2">แตะที่การ์ดเพื่อดูความหมาย</p>
+              </div>
+              <!-- Back -->
+              <div class="flip-face flip-back absolute inset-0 bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl shadow-sm p-6 flex flex-col items-center justify-center text-center gap-3">
+                <p class="text-xs uppercase tracking-wider text-indigo-200 font-semibold">${escapeHtml(item.word)}</p>
+                <h3 class="text-2xl sm:text-3xl font-bold leading-snug">${escapeHtml(item.th)}</h3>
+                ${item.en ? `<p class="text-sm text-indigo-100 max-w-md">${escapeHtml(item.en)}</p>` : ''}
+                ${item.exEn ? `<p class="text-xs italic text-indigo-200 mt-1 max-w-md">"${escapeHtml(item.exEn)}"</p>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-3">
+            <button id="fcPrevBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium cursor-pointer">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>ก่อนหน้า</span>
+            </button>
+            <button id="fcFlipBtn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium cursor-pointer">
+              <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+              <span>พลิกการ์ด</span>
+            </button>
+            <button id="fcNextBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium cursor-pointer">
+              <span>ถัดไป</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('flashcardFlipWrap').onclick = (e) => {
+        if (e.target.closest('#fcSpeakBtn')) return;
+        state.flashcardFlipped = !state.flashcardFlipped;
+        renderFlashcards();
+      };
+      document.getElementById('fcSpeakBtn').onclick = (e) => {
+        e.stopPropagation();
+        speakText(item.word);
+      };
+      document.getElementById('fcFlipBtn').onclick = () => {
+        state.flashcardFlipped = !state.flashcardFlipped;
+        renderFlashcards();
+      };
+      document.getElementById('fcPrevBtn').onclick = () => {
+        state.flashcardIndex = (state.flashcardIndex - 1 + total) % total;
+        state.flashcardFlipped = false;
+        renderFlashcards();
+      };
+      document.getElementById('fcNextBtn').onclick = () => {
+        state.flashcardIndex = (state.flashcardIndex + 1) % total;
+        state.flashcardFlipped = false;
+        renderFlashcards();
+      };
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function buildQuizQuestions() {
+      let pool = getAllWords();
+      if (state.quizSource === 'favorites') {
+        pool = pool.filter((w) => state.favorites.has(w.id));
+      } else if (state.quizSource !== 'all') {
+        pool = pool.filter((w) => getWordLevel(w) === state.quizSource);
+      }
+      const allPool = getAllWords();
+      if (pool.length < 4) {
+        state.quizQuestions = [];
+        return;
+      }
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+      state.quizQuestions = shuffled.map((correct) => {
+        const distractors = allPool
+          .filter((w) => w.id !== correct.id && w.th !== correct.th)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [correct, ...distractors].sort(() => Math.random() - 0.5);
+        return { correct, options };
+      });
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizAnswered = null;
+    }
+
+    function renderQuiz() {
+      const area = document.getElementById('quizArea');
+      if (!state.quizQuestions.length) {
+        area.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+            <i data-lucide="clipboard-check" class="w-10 h-10 text-indigo-400 mx-auto"></i>
+            <h3 class="text-base font-bold">พร้อมทดสอบคำศัพท์หรือยัง?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">เลือกระดับคำศัพท์ (CEFR) หรือรูปแบบคำถามด้านบน แล้วกด <b>เริ่มชุดใหม่ (10 ข้อ)</b> (ต้องมีอย่างน้อย 4 คำในชุดที่เลือก)</p>
+          </div>`;
+        return;
+      }
+
+      if (state.quizIndex >= state.quizQuestions.length) {
+        const total = state.quizQuestions.length;
+        const pct = Math.round((state.quizScore / total) * 100);
+        area.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4">
+            <div class="w-16 h-16 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mx-auto text-2xl font-bold">${pct}%</div>
+            <h3 class="text-xl font-bold">ทำแบบทดสอบเสร็จแล้ว!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">คุณตอบถูก <b>${state.quizScore}</b> จาก <b>${total}</b> ข้อ</p>
+            <button id="retryQuizBtn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium cursor-pointer">
+              <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+              <span>ลองใหม่อีกครั้ง</span>
+            </button>
+          </div>`;
+        document.getElementById('retryQuizBtn').onclick = () => {
+          buildQuizQuestions();
+          renderQuiz();
+          if (window.lucide) lucide.createIcons();
+        };
+        return;
+      }
+
+      const q = state.quizQuestions[state.quizIndex];
+      const isEnToTh = state.quizDirection === 'en-th';
+      const promptText = isEnToTh ? q.correct.word : q.correct.th;
+
+      area.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>ข้อที่ ${state.quizIndex + 1} / ${state.quizQuestions.length}</span>
+            <span class="font-semibold text-indigo-600 dark:text-indigo-400">คะแนน: ${state.quizScore}</span>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-center space-y-2">
+            <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full ${levelBadgeClass(getWordLevel(q.correct))}">CEFR ${escapeHtml(getWordLevel(q.correct))} · ${escapeHtml(q.correct.pos)}</span>
+            <h3 class="text-2xl sm:text-3xl font-bold">${escapeHtml(promptText)}</h3>
+            ${isEnToTh && q.correct.ipa ? `<p class="text-xs font-mono text-slate-500">${escapeHtml(q.correct.ipa)}</p>` : ''}
+            ${isEnToTh ? `<button id="quizSpeakBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs cursor-pointer"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>ฟังเสียง</span></button>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.options.map((opt) => {
+              const label = isEnToTh ? opt.th : opt.word;
+              let cls = 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800';
+              if (state.quizAnswered) {
+                if (opt.id === q.correct.id) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
+                else if (opt.id === state.quizAnswered) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200';
+                else cls = 'border-slate-200 dark:border-slate-800 opacity-55';
+              }
+              return `<button type="button" data-opt="${escapeHtml(opt.id)}" ${state.quizAnswered ? 'disabled' : ''} class="text-left px-4 py-3 rounded-xl border text-sm font-medium transition cursor-pointer ${cls}">${escapeHtml(label)}</button>`;
+            }).join('')}
+          </div>
+          ${state.quizAnswered ? `
+            <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 space-y-1.5 text-sm">
+              <p class="font-semibold ${state.quizAnswered === q.correct.id ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+                ${state.quizAnswered === q.correct.id ? '✓ ถูกต้อง!' : '✗ ยังไม่ถูก'} คำตอบคือ <b>${escapeHtml(q.correct.word)}</b> — ${escapeHtml(q.correct.th)}
+              </p>
+              ${q.correct.exEn ? `<p class="text-xs italic text-slate-600 dark:text-slate-300">"${escapeHtml(q.correct.exEn)}"</p>` : ''}
+              <div class="pt-1 flex justify-end">
+                <button id="nextQuizBtn" type="button" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer">
+                  <span>${state.quizIndex + 1 === state.quizQuestions.length ? 'ดูสรุปคะแนน' : 'ข้อถัดไป'}</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>` : ''}
+        </div>`;
+
+      const qsBtn = document.getElementById('quizSpeakBtn');
+      if (qsBtn) qsBtn.onclick = () => speakText(q.correct.word);
+      area.querySelectorAll('button[data-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.quizAnswered) return;
+          const chosen = btn.dataset.opt;
+          state.quizAnswered = chosen;
+          if (chosen === q.correct.id) state.quizScore += 1;
+          renderQuiz();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+      const nextBtn = document.getElementById('nextQuizBtn');
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          state.quizIndex += 1;
+          state.quizAnswered = null;
+          renderQuiz();
+          if (window.lucide) lucide.createIcons();
+        };
+      }
+    }
+
+    function renderLessonSheet() {
+      const catSel = document.getElementById('lessonCategorySelect');
+      const cats = Array.from(new Set(getAllWords().map((w) => w.category).filter(Boolean))).sort();
+      catSel.innerHTML = `<option value="all">ทุกหมวดหมู่</option>` + cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      catSel.value = cats.includes(state.lessonCategory) ? state.lessonCategory : 'all';
+
+      const words = getAllWords().filter((w) => {
+        if (state.lessonLevel !== 'all' && getWordLevel(w) !== state.lessonLevel) return false;
+        if (state.lessonCategory !== 'all' && w.category !== state.lessonCategory) return false;
+        return true;
+      });
+
+      const sheet = document.getElementById('lessonSheet');
+      const levelTitle = state.lessonLevel === 'all' ? 'ทุกระดับ (A1–C2)' : 'ระดับ CEFR ' + state.lessonLevel;
+      const catTitle = state.lessonCategory === 'all' ? 'ทุกหมวดหมู่' : 'หมวด: ' + state.lessonCategory;
+      const modeTitle = state.lessonMode === 'full' ? 'เอกสารประกอบการสอน (เฉลยครบ)' : state.lessonMode === 'hide-th' ? 'ใบงานฝึกแปลความหมาย (อังกฤษ → ไทย)' : 'ใบงานฝึกสะกดคำ (ไทย → อังกฤษ)';
+
+      sheet.innerHTML = `
+        <div class="space-y-4">
+          <div class="border-b border-slate-200 dark:border-slate-700 pb-3 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-bold">${escapeHtml(modeTitle)}</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(levelTitle)} · ${escapeHtml(catTitle)} · ทั้งหมด ${words.length} คำ</p>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">
+              ชื่อ–สกุล: _______________________ ชั้น/ห้อง: _________
+            </div>
+          </div>
+          ${words.length ? `
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                <th class="py-2 px-2 font-semibold w-10">#</th>
+                <th class="py-2 px-2 font-semibold">คำศัพท์ (IPA)</th>
+                <th class="py-2 px-2 font-semibold w-24">ชนิด / ระดับ</th>
+                <th class="py-2 px-2 font-semibold">ความหมายภาษาไทย</th>
+                <th class="py-2 px-2 font-semibold">ประโยคตัวอย่าง</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              ${words.map((w, idx) => `
+                <tr class="align-top">
+                  <td class="py-2.5 px-2 text-slate-400">${idx + 1}</td>
+                  <td class="py-2.5 px-2">
+                    ${state.lessonMode === 'hide-en'
+                      ? '<span class="inline-block w-28 border-b border-slate-400">&nbsp;</span>'
+                      : `<div class="font-semibold">${escapeHtml(w.word)}</div>${w.ipa ? `<div class="text-[11px] font-mono text-slate-500">${escapeHtml(w.ipa)}</div>` : ''}`}
+                  </td>
+                  <td class="py-2.5 px-2">
+                    <div class="text-[11px]">${escapeHtml(w.pos)}</div>
+                    <span class="inline-block mt-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded ${levelBadgeClass(getWordLevel(w))}">${escapeHtml(getWordLevel(w))}</span>
+                  </td>
+                  <td class="py-2.5 px-2">
+                    ${state.lessonMode === 'hide-th'
+                      ? '<span class="inline-block w-36 border-b border-slate-400">&nbsp;</span>'
+                      : escapeHtml(w.th)}
+                  </td>
+                  <td class="py-2.5 px-2 text-xs text-slate-600 dark:text-slate-300">
+                    ${state.lessonMode === 'hide-en'
+                      ? escapeHtml(w.exTh || '—')
+                      : (w.exEn ? `<div class="italic">"${escapeHtml(w.exEn)}"</div>` : '—') + (state.lessonMode === 'full' && w.exTh ? `<div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(w.exTh)}</div>` : '')}
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>` : `<p class="text-sm text-slate-500 py-8 text-center">ไม่พบคำศัพท์ตามเงื่อนไขที่เลือก</p>`}
+        </div>`;
+    }
+
+    const ALPHABET_DATA = [
+      { upper: 'A', lower: 'a', nameTh: 'เอ', ipa: '/eɪ/', type: 'vowel', phonics: 'แอะ / เอ', phonicsIpa: '/æ/, /eɪ/', exWord: 'apple', exThRead: 'แอป-เปิล', exMean: 'แอปเปิล' },
+      { upper: 'B', lower: 'b', nameTh: 'บี', ipa: '/biː/', type: 'consonant', phonics: 'เบอะ (บ)', phonicsIpa: '/b/', exWord: 'book', exThRead: 'บุ๊ก', exMean: 'หนังสือ' },
+      { upper: 'C', lower: 'c', nameTh: 'ซี', ipa: '/siː/', type: 'consonant', phonics: 'เคอะ (ค/ก) หรือ ซ', phonicsIpa: '/k/, /s/', exWord: 'cat', exThRead: 'แคท', exMean: 'แมว' },
+      { upper: 'D', lower: 'd', nameTh: 'ดี', ipa: '/diː/', type: 'consonant', phonics: 'เดอะ (ด)', phonicsIpa: '/d/', exWord: 'dog', exThRead: 'ด็อก', exMean: 'สุนัข' },
+      { upper: 'E', lower: 'e', nameTh: 'อี', ipa: '/iː/', type: 'vowel', phonics: 'เอะ / อี', phonicsIpa: '/e/, /iː/', exWord: 'egg', exThRead: 'เอ็ก', exMean: 'ไข่' },
+      { upper: 'F', lower: 'f', nameTh: 'เอฟ', ipa: '/ef/', type: 'consonant', phonics: 'เฟอะ (ฟ)', phonicsIpa: '/f/', exWord: 'fish', exThRead: 'ฟิช', exMean: 'ปลา' },
+      { upper: 'G', lower: 'g', nameTh: 'จี', ipa: '/dʒiː/', type: 'consonant', phonics: 'เกอะ (ก) หรือ จ', phonicsIpa: '/ɡ/, /dʒ/', exWord: 'good', exThRead: 'กู๊ด', exMean: 'ดี' },
+      { upper: 'H', lower: 'h', nameTh: 'เอช', ipa: '/eɪtʃ/', type: 'consonant', phonics: 'เฮอะ (ฮ)', phonicsIpa: '/h/', exWord: 'hand', exThRead: 'แฮนด์', exMean: 'มือ' },
+      { upper: 'I', lower: 'i', nameTh: 'ไอ', ipa: '/aɪ/', type: 'vowel', phonics: 'อิ / ไอ', phonicsIpa: '/ɪ/, /aɪ/', exWord: 'ink', exThRead: 'อิงค์', exMean: 'น้ำหมึก' },
+      { upper: 'J', lower: 'j', nameTh: 'เจ', ipa: '/dʒeɪ/', type: 'consonant', phonics: 'เจอะ (จ)', phonicsIpa: '/dʒ/', exWord: 'jump', exThRead: 'จัมพ์', exMean: 'กระโดด' },
+      { upper: 'K', lower: 'k', nameTh: 'เค', ipa: '/keɪ/', type: 'consonant', phonics: 'เคอะ (ค)', phonicsIpa: '/k/', exWord: 'key', exThRead: 'คีย์', exMean: 'กุญแจ' },
+      { upper: 'L', lower: 'l', nameTh: 'แอล', ipa: '/el/', type: 'consonant', phonics: 'เลอะ (ล)', phonicsIpa: '/l/', exWord: 'lamp', exThRead: 'แลมป์', exMean: 'โคมไฟ' },
+      { upper: 'M', lower: 'm', nameTh: 'เอ็ม', ipa: '/em/', type: 'consonant', phonics: 'เมอะ (ม)', phonicsIpa: '/m/', exWord: 'moon', exThRead: 'มูน', exMean: 'ดวงจันทร์' },
+      { upper: 'N', lower: 'n', nameTh: 'เอ็น', ipa: '/en/', type: 'consonant', phonics: 'เนอะ (น)', phonicsIpa: '/n/', exWord: 'name', exThRead: 'เนม', exMean: 'ชื่อ' },
+      { upper: 'O', lower: 'o', nameTh: 'โอ', ipa: '/əʊ/', type: 'vowel', phonics: 'เอาะ / โอ', phonicsIpa: '/ɒ/, /əʊ/', exWord: 'open', exThRead: 'โอ-เพิน', exMean: 'เปิด' },
+      { upper: 'P', lower: 'p', nameTh: 'พี', ipa: '/piː/', type: 'consonant', phonics: 'เพอะ (พ/ป)', phonicsIpa: '/p/', exWord: 'pen', exThRead: 'เพ็น', exMean: 'ปากกา' },
+      { upper: 'Q', lower: 'q', nameTh: 'คิว', ipa: '/kjuː/', type: 'consonant', phonics: 'ควะ (มักคู่กับ u)', phonicsIpa: '/kw/', exWord: 'quiet', exThRead: 'ไคว-เอิท', exMean: 'เงียบ' },
+      { upper: 'R', lower: 'r', nameTh: 'อาร์', ipa: '/ɑː/', type: 'consonant', phonics: 'เรอะ (ร ม้วนลิ้น)', phonicsIpa: '/r/', exWord: 'rain', exThRead: 'เรน', exMean: 'ฝน' },
+      { upper: 'S', lower: 's', nameTh: 'เอส', ipa: '/es/', type: 'consonant', phonics: 'เซอะ (ซ/ส)', phonicsIpa: '/s/', exWord: 'sun', exThRead: 'ซัน', exMean: 'ดวงอาทิตย์' },
+      { upper: 'T', lower: 't', nameTh: 'ที', ipa: '/tiː/', type: 'consonant', phonics: 'เทอะ (ท/ต)', phonicsIpa: '/t/', exWord: 'time', exThRead: 'ไทม์', exMean: 'เวลา' },
+      { upper: 'U', lower: 'u', nameTh: 'ยู', ipa: '/juː/', type: 'vowel', phonics: 'อะ / ยู', phonicsIpa: '/ʌ/, /juː/', exWord: 'up', exThRead: 'อัพ', exMean: 'ขึ้น' },
+      { upper: 'V', lower: 'v', nameTh: 'วี', ipa: '/viː/', type: 'consonant', phonics: 'เวอะ (ว สั่นคอ)', phonicsIpa: '/v/', exWord: 'van', exThRead: 'แวน', exMean: 'รถตู้' },
+      { upper: 'W', lower: 'w', nameTh: 'ดับเบิลยู', ipa: '/ˈdʌb.əl.juː/', type: 'consonant', phonics: 'เวอะ (ว ปากจู๋)', phonicsIpa: '/w/', exWord: 'water', exThRead: 'วอ-เทอร์', exMean: 'น้ำ' },
+      { upper: 'X', lower: 'x', nameTh: 'เอ็กซ์', ipa: '/eks/', type: 'consonant', phonics: 'กซ์ / ซ', phonicsIpa: '/ks/, /z/', exWord: 'box', exThRead: 'บ็อกซ์', exMean: 'กล่อง' },
+      { upper: 'Y', lower: 'y', nameTh: 'วาย', ipa: '/waɪ/', type: 'consonant', phonics: 'เยอะ (ย) / อี', phonicsIpa: '/j/, /i/', exWord: 'yes', exThRead: 'เยส', exMean: 'ใช่' },
+      { upper: 'Z', lower: 'z', nameTh: 'แซด / ซี', ipa: '/zed/ /ziː/', type: 'consonant', phonics: 'เซอะ (ซ สั่นคอ)', phonicsIpa: '/z/', exWord: 'zoo', exThRead: 'ซู', exMean: 'สวนสัตว์' },
+    ];
+
+    const POS_GUIDE_DATA = [
+      { pos: 'noun', thName: 'คำนาม (Noun)', badge: 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300', desc: 'ใช้เรียกชื่อคน สัตว์ สิ่งของ สถานที่ หรือแนวคิด ทำหน้าที่เป็นประธานหรือกรรมในประโยค', examples: [
+        { en: 'book', readTh: 'บุ๊ก', ipa: '/bʊk/', th: 'หนังสือ' },
+        { en: 'teacher', readTh: 'ทีช-เชอร์', ipa: '/ˈtiː.tʃər/', th: 'ครู' },
+        { en: 'home', readTh: 'โฮม', ipa: '/həʊm/', th: 'บ้าน' }
+      ]},
+      { pos: 'pronoun', thName: 'คำสรรพนาม (Pronoun)', badge: 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300', desc: 'ใช้แทนคำนามเพื่อไม่ให้พูดซ้ำ เช่น I (ฉัน), you (คุณ), he (เขาผู้ชาย), she (เธอผู้หญิง), we (พวกเรา), they (พวกเขา)', examples: [
+        { en: 'I', readTh: 'ไอ', ipa: '/aɪ/', th: 'ฉัน' },
+        { en: 'you', readTh: 'ยู', ipa: '/juː/', th: 'คุณ' },
+        { en: 'she', readTh: 'ชี', ipa: '/ʃiː/', th: 'เธอ (ผู้หญิง)' }
+      ]},
+      { pos: 'verb', thName: 'คำกริยา (Verb)', badge: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300', desc: 'บอกการกระทำ อาการ หรือสภาพของประธาน เป็นหัวใจของประโยค', examples: [
+        { en: 'eat', readTh: 'อีท', ipa: '/iːt/', th: 'กิน' },
+        { en: 'read', readTh: 'รีด', ipa: '/riːd/', th: 'อ่าน' },
+        { en: 'learn', readTh: 'เลิร์น', ipa: '/lɜːn/', th: 'เรียนรู้' }
+      ]},
+      { pos: 'adjective', thName: 'คำคุณศัพท์ (Adjective)', badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300', desc: 'ใช้ขยายคำนามเพื่อบอกลักษณะ สี ขนาด หรือความรู้สึก มักวางหน้าคำนามหรือหลัง is/am/are', examples: [
+        { en: 'good', readTh: 'กู๊ด', ipa: '/ɡʊd/', th: 'ดี' },
+        { en: 'happy', readTh: 'แฮป-ปี', ipa: '/ˈhæp.i/', th: 'มีความสุข' },
+        { en: 'big', readTh: 'บิ๊ก', ipa: '/bɪɡ/', th: 'ใหญ่' }
+      ]},
+      { pos: 'adverb', thName: 'คำกริยาวิเศษณ์ (Adverb)', badge: 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300', desc: 'ใช้ขยายกริยา คุณศัพท์ หรือประโยค เพื่อบอกลักษณะ (อย่างไร) เวลา (เมื่อไหร่) หรือความถี่ (บ่อยแค่ไหน)', examples: [
+        { en: 'quickly', readTh: 'ควิก-ลี', ipa: '/ˈkwɪk.li/', th: 'อย่างรวดเร็ว' },
+        { en: 'slowly', readTh: 'สโล-ลี', ipa: '/ˈsləʊ.li/', th: 'อย่างช้า ๆ' },
+        { en: 'today', readTh: 'ทู-เดย์', ipa: '/təˈdeɪ/', th: 'วันนี้' }
+      ]},
+      { pos: 'preposition', thName: 'คำบุพบท (Preposition)', badge: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300', desc: 'ใช้บอกตำแหน่ง เวลา หรือทิศทาง เชื่อมคำนามเข้ากับส่วนอื่นของประโยค', examples: [
+        { en: 'in', readTh: 'อิน', ipa: '/ɪn/', th: 'ใน' },
+        { en: 'on', readTh: 'ออน', ipa: '/ɒn/', th: 'บน' },
+        { en: 'at', readTh: 'แอท', ipa: '/æt/', th: 'ที่ (เวลา/สถานที่)' }
+      ]},
+      { pos: 'conjunction', thName: 'คำสันธาน (Conjunction)', badge: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300', desc: 'ใช้เชื่อมคำ วลี หรือประโยคเข้าด้วยกัน เช่น และ แต่ หรือ เพราะว่า', examples: [
+        { en: 'and', readTh: 'แอนด์', ipa: '/ænd/', th: 'และ' },
+        { en: 'but', readTh: 'บัท', ipa: '/bʌt/', th: 'แต่' },
+        { en: 'because', readTh: 'บิ-คอส', ipa: '/bɪˈkɒz/', th: 'เพราะว่า' }
+      ]}
+    ];
+
+    const STARTER_SENTENCES = [
+      { s: 'I', v: 'eat', o: 'rice.', readTh: 'ไอ อีท ไรซ์', ipa: '/aɪ iːt raɪs/', mean: 'ฉันกินข้าว', full: 'I eat rice.' },
+      { s: 'She', v: 'reads', o: 'a book.', readTh: 'ชี รีดส์ อะ บุ๊ก', ipa: '/ʃiː riːdz ə bʊk/', mean: 'เธออ่านหนังสือ', full: 'She reads a book.' },
+      { s: 'We', v: 'learn', o: 'English.', readTh: 'วี เลิร์น อิง-ลิช', ipa: '/wiː lɜːn ˈɪŋ.ɡlɪʃ/', mean: 'พวกเราเรียนภาษาอังกฤษ', full: 'We learn English.' },
+      { s: 'They', v: 'like', o: 'music.', readTh: 'เดย์ ไลก์ มิว-สิก', ipa: '/ðeɪ laɪk ˈmjuː.zɪk/', mean: 'พวกเขาชอบดนตรี', full: 'They like music.' },
+      { s: 'He', v: 'is', o: 'happy.', readTh: 'ฮี อิส แฮป-ปี', ipa: '/hiː ɪz ˈhæp.i/', mean: 'เขามีความสุข', full: 'He is happy.' }
+    ];
+
+    function renderAlphabet() {
+      const grid = document.getElementById('alphabetGrid');
+      const items = ALPHABET_DATA.filter((lt) => state.alphabetFilter === 'all' || lt.type === state.alphabetFilter);
+      document.querySelectorAll('#alphabetFilterGroup button[data-af]').forEach((btn) => {
+        const active = btn.dataset.af === state.alphabetFilter;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer';
+      });
+      grid.innerHTML = items.map((lt) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 space-y-3 hover:border-indigo-300 dark:hover:border-indigo-700 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-baseline gap-2">
+              <span class="text-4xl font-bold ${lt.type === 'vowel' ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'}">${lt.upper}${lt.lower}</span>
+              <div>
+                <div class="text-sm font-bold">อ่านว่า "${escapeHtml(lt.nameTh)}"</div>
+                <div class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(lt.ipa)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${lt.type === 'vowel' ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${lt.type === 'vowel' ? 'สระ' : 'พยัญชนะ'}</span>
+              <button type="button" data-speak-letter="${lt.upper}" title="ฟังชื่อตัวอักษร" class="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 cursor-pointer">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs space-y-1">
+            <div class="text-slate-600 dark:text-slate-300"><b>เสียงเวลาผสมคำ:</b> ${escapeHtml(lt.phonics)} <span class="font-mono text-slate-400">${escapeHtml(lt.phonicsIpa)}</span></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div class="text-xs">
+              <span class="font-bold text-sm">${escapeHtml(lt.exWord)}</span>
+              <span class="text-indigo-600 dark:text-indigo-400 ml-1">(${escapeHtml(lt.exThRead)})</span>
+              <div class="text-slate-500 dark:text-slate-400">แปลว่า: ${escapeHtml(lt.exMean)}</div>
+            </div>
+            <button type="button" data-speak-word="${escapeHtml(lt.exWord)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs cursor-pointer">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>ฟังคำ</span>
+            </button>
+          </div>
+        </div>`).join('');
+
+      grid.querySelectorAll('button[data-speak-letter]').forEach((btn) => {
+        btn.onclick = () => speakText(btn.dataset.speakLetter);
+      });
+      grid.querySelectorAll('button[data-speak-word]').forEach((btn) => {
+        btn.onclick = () => speakText(btn.dataset.speakWord);
+      });
+    }
+
+    const BLENDING_DATA = [
+      // CVC Basic Blending
+      { cat: 'cvc', pattern: 'c + a + t', soundTh: 'เคอะ + แอะ + เทอะ', ipa: '/kæt/', word: 'cat', readTh: 'แคท', mean: 'แมว' },
+      { cat: 'cvc', pattern: 'd + o + g', soundTh: 'เดอะ + เอาะ + เกอะ', ipa: '/dɒɡ/', word: 'dog', readTh: 'ด็อก', mean: 'สุนัข' },
+      { cat: 'cvc', pattern: 's + u + n', soundTh: 'เซอะ + อะ + เนอะ', ipa: '/sʌn/', word: 'sun', readTh: 'ซัน', mean: 'ดวงอาทิตย์' },
+      { cat: 'cvc', pattern: 'p + e + n', soundTh: 'เพอะ + เอะ + เนอะ', ipa: '/pen/', word: 'pen', readTh: 'เพ็น', mean: 'ปากกา' },
+      { cat: 'cvc', pattern: 'b + i + g', soundTh: 'เบอะ + อิ + เกอะ', ipa: '/bɪɡ/', word: 'big', readTh: 'บิ๊ก', mean: 'ใหญ่' },
+      { cat: 'cvc', pattern: 'm + a + p', soundTh: 'เมอะ + แอะ + เพอะ', ipa: '/mæp/', word: 'map', readTh: 'แมพ', mean: 'แผนที่' },
+      { cat: 'cvc', pattern: 'c + u + p', soundTh: 'เคอะ + อะ + เพอะ', ipa: '/kʌp/', word: 'cup', readTh: 'คัพ', mean: 'ถ้วย' },
+      { cat: 'cvc', pattern: 'h + o + t', soundTh: 'เฮอะ + เอาะ + เทอะ', ipa: '/hɒt/', word: 'hot', readTh: 'ฮอท', mean: 'ร้อน' },
+
+      // Consonant Digraphs & Blends
+      { cat: 'consonant', pattern: 'sh', soundTh: 'เสียง ช (ลมออกยาว)', ipa: '/ʃ/', word: 'ship', readTh: 'ชิพ', mean: 'เรือ' },
+      { cat: 'consonant', pattern: 'ch', soundTh: 'เสียง ช/ฉ (สั้นชัด)', ipa: '/tʃ/', word: 'chair', readTh: 'แชร์', mean: 'เก้าอี้' },
+      { cat: 'consonant', pattern: 'th', soundTh: 'เสียง ธ/ท (ปลายลิ้นแตะฟัน)', ipa: '/θ/, /ð/', word: 'thank', readTh: 'แธงค์', mean: 'ขอบคุณ' },
+      { cat: 'consonant', pattern: 'ph', soundTh: 'เสียง ฟ', ipa: '/f/', word: 'phone', readTh: 'โฟน', mean: 'โทรศัพท์' },
+      { cat: 'consonant', pattern: 'wh', soundTh: 'เสียง ว', ipa: '/w/', word: 'white', readTh: 'ไวท์', mean: 'สีขาว' },
+      { cat: 'consonant', pattern: 'ng', soundTh: 'เสียง ง (ตัวสะกดท้าย)', ipa: '/ŋ/', word: 'sing', readTh: 'ซิง', mean: 'ร้องเพลง' },
+      { cat: 'consonant', pattern: 'bl', soundTh: 'เสียง บล (ควบกล้ำ)', ipa: '/bl/', word: 'blue', readTh: 'บลู', mean: 'สีน้ำเงิน' },
+      { cat: 'consonant', pattern: 'st', soundTh: 'เสียง สต (ควบกล้ำ)', ipa: '/st/', word: 'star', readTh: 'สตาร์', mean: 'ดวงดาว' },
+      { cat: 'consonant', pattern: 'tr', soundTh: 'เสียง ทร (ควบกล้ำ)', ipa: '/tr/', word: 'tree', readTh: 'ทรี', mean: 'ต้นไม้' },
+
+      // Vowel Teams
+      { cat: 'vowel', pattern: 'ee', soundTh: 'เสียง อี (ยาว)', ipa: '/iː/', word: 'sleep', readTh: 'สลีพ', mean: 'นอนหลับ' },
+      { cat: 'vowel', pattern: 'ea', soundTh: 'เสียง อี (บางคำเสียง เอะ)', ipa: '/iː/, /e/', word: 'read', readTh: 'รีด', mean: 'อ่าน' },
+      { cat: 'vowel', pattern: 'oo', soundTh: 'เสียง อู หรือ อุ', ipa: '/uː/, /ʊ/', word: 'moon', readTh: 'มูน', mean: 'ดวงจันทร์' },
+      { cat: 'vowel', pattern: 'ai', soundTh: 'เสียง เอ', ipa: '/eɪ/', word: 'rain', readTh: 'เรน', mean: 'ฝน' },
+      { cat: 'vowel', pattern: 'oa', soundTh: 'เสียง โอ', ipa: '/əʊ/', word: 'boat', readTh: 'โบท', mean: 'เรือ' },
+      { cat: 'vowel', pattern: 'ou', soundTh: 'เสียง เอา', ipa: '/aʊ/', word: 'house', readTh: 'เฮาส์', mean: 'บ้าน' },
+      { cat: 'vowel', pattern: 'ar', soundTh: 'เสียง อาร์', ipa: '/ɑː/', word: 'car', readTh: 'คาร์', mean: 'รถยนต์' },
+      { cat: 'vowel', pattern: 'or', soundTh: 'เสียง ออร์', ipa: '/ɔː/', word: 'door', readTh: 'ดอร์', mean: 'ประตู' },
+
+      // Compound Words
+      { cat: 'compound', pattern: 'sun + flower', soundTh: 'พระอาทิตย์ + ดอกไม้', ipa: '/ˈsʌn.flaʊ.ər/', word: 'sunflower', readTh: 'ซัน-ฟลาว-เวอร์', mean: 'ดอกทานตะวัน' },
+      { cat: 'compound', pattern: 'rain + bow', soundTh: 'ฝน + โค้ง/คันธนู', ipa: '/ˈreɪn.bəʊ/', word: 'rainbow', readTh: 'เรน-โบ', mean: 'รุ้งกินน้ำ' },
+      { cat: 'compound', pattern: 'class + room', soundTh: 'ชั้นเรียน + ห้อง', ipa: '/ˈklɑːs.ruːm/', word: 'classroom', readTh: 'คลาส-รูม', mean: 'ห้องเรียน' },
+      { cat: 'compound', pattern: 'note + book', soundTh: 'จดบันทึก + หนังสือ', ipa: '/ˈnəʊt.bʊk/', word: 'notebook', readTh: 'โน้ต-บุ๊ก', mean: 'สมุดบันทึก' },
+      { cat: 'compound', pattern: 'bed + room', soundTh: 'เตียง + ห้อง', ipa: '/ˈbed.ruːm/', word: 'bedroom', readTh: 'เบด-รูม', mean: 'ห้องนอน' },
+      { cat: 'compound', pattern: 'foot + ball', soundTh: 'เท้า + ลูกบอล', ipa: '/ˈfʊt.bɔːl/', word: 'football', readTh: 'ฟุต-บอล', mean: 'ฟุตบอล' },
+      { cat: 'compound', pattern: 'tea + cup', soundTh: 'ชา + ถ้วย', ipa: '/ˈtiː.kʌp/', word: 'teacup', readTh: 'ที-คัพ', mean: 'ถ้วยชา' },
+      { cat: 'compound', pattern: 'week + end', soundTh: 'สัปดาห์ + สิ้นสุด', ipa: '/ˈwiːk.end/', word: 'weekend', readTh: 'วีค-เอนด์', mean: 'สุดสัปดาห์' }
+    ];
+
+    function blendingCatBadge(cat) {
+      if (cat === 'cvc') return { label: 'CVC', cls: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' };
+      if (cat === 'consonant') return { label: 'พยัญชนะผสม', cls: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300' };
+      if (cat === 'vowel') return { label: 'สระผสม', cls: 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300' };
+      return { label: 'คำประสม', cls: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300' };
+    }
+
+    function renderBlending() {
+      const grid = document.getElementById('blendingGrid');
+      const items = BLENDING_DATA.filter((b) => state.blendingFilter === 'all' || b.cat === state.blendingFilter);
+      document.querySelectorAll('#blendingFilterGroup button[data-bf]').forEach((btn) => {
+        const active = btn.dataset.bf === state.blendingFilter;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer';
+      });
+      grid.innerHTML = items.map((b) => {
+        const badge = blendingCatBadge(b.cat);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 space-y-2.5 hover:border-indigo-300 dark:hover:border-indigo-700 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-mono text-lg font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(b.pattern)}</div>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${badge.cls}">${badge.label}</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300">
+              ${escapeHtml(b.soundTh)} <span class="font-mono text-slate-400 ml-1">${escapeHtml(b.ipa)}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <div>
+                <div class="font-bold text-base">${escapeHtml(b.word)} <span class="text-xs font-normal text-indigo-600 dark:text-indigo-400">(${escapeHtml(b.readTh)})</span></div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">แปลว่า: ${escapeHtml(b.mean)}</div>
+              </div>
+              <button type="button" data-speak-blend="${escapeHtml(b.word)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs cursor-pointer">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>ฟัง</span>
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('button[data-speak-blend]').forEach((btn) => {
+        btn.onclick = () => speakText(btn.dataset.speakBlend);
+      });
+    }
+
+    function renderGrammarGuide() {
+      const grid = document.getElementById('posGuideGrid');
+      grid.innerHTML = POS_GUIDE_DATA.map((p) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold">${escapeHtml(p.thName)}</h3>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${p.badge}">${escapeHtml(p.pos)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(p.desc)}</p>
+          <div class="space-y-1.5">
+            ${p.examples.map((ex) => `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs">
+                <div>
+                  <span class="font-bold text-sm">${escapeHtml(ex.en)}</span>
+                  <span class="text-indigo-600 dark:text-indigo-400 ml-1.5">(${escapeHtml(ex.readTh)})</span>
+                  <span class="font-mono text-slate-400 ml-1">${escapeHtml(ex.ipa)}</span>
+                  <span class="text-slate-600 dark:text-slate-300 ml-1.5">— ${escapeHtml(ex.th)}</span>
+                </div>
+                <button type="button" data-speak-g="${escapeHtml(ex.en)}" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 cursor-pointer" title="ฟังเสียง">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>`).join('')}
+          </div>
+        </div>`).join('');
+
+      grid.querySelectorAll('button[data-speak-g]').forEach((btn) => {
+        btn.onclick = () => speakText(btn.dataset.speakG);
+      });
+
+      const sList = document.getElementById('sentenceStarterList');
+      sList.innerHTML = STARTER_SENTENCES.map((st) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-bold">
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">${escapeHtml(st.s)}</span>
+              <span class="text-slate-400">+</span>
+              <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">${escapeHtml(st.v)}</span>
+              <span class="text-slate-400">+</span>
+              <span class="px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">${escapeHtml(st.o)}</span>
+            </div>
+            <div class="text-xs text-slate-600 dark:text-slate-300">
+              <b>คำอ่าน:</b> <span class="text-indigo-600 dark:text-indigo-400">${escapeHtml(st.readTh)}</span>
+              <span class="font-mono text-slate-400 ml-1">${escapeHtml(st.ipa)}</span>
+              <span class="ml-2"><b>แปลว่า:</b> ${escapeHtml(st.mean)}</span>
+            </div>
+          </div>
+          <button type="button" data-speak-s="${escapeHtml(st.full)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-xs font-medium cursor-pointer">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>ฟังประโยค</span>
+          </button>
+        </div>`).join('');
+
+      sList.querySelectorAll('button[data-speak-s]').forEach((btn) => {
+        btn.onclick = () => speakText(btn.dataset.speakS);
+      });
+    }
+
+    function render() {
+      const allWords = getAllWords();
+      document.getElementById('allCountBadge').textContent = allWords.length;
+      document.getElementById('favCountBadge').textContent = state.favorites.size;
+
+      // Tabs
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        const active = tab.dataset.tab === state.activeTab;
+        tab.classList.toggle('border-indigo-600', active);
+        tab.classList.toggle('text-indigo-600', active);
+        tab.classList.toggle('dark:text-indigo-400', active);
+        tab.classList.toggle('border-transparent', !active);
+        tab.classList.toggle('text-slate-600', !active);
+        tab.classList.toggle('dark:text-slate-400', !active);
+      });
+
+      const alphaView = document.getElementById('alphabetView');
+      const blendingView = document.getElementById('blendingView');
+      const grammarView = document.getElementById('grammarView');
+      const dictView = document.getElementById('dictionaryView');
+      const fcView = document.getElementById('flashcardsView');
+      const quizView = document.getElementById('quizView');
+      const lessonView = document.getElementById('lessonView');
+      alphaView.classList.add('hidden');
+      blendingView.classList.add('hidden');
+      grammarView.classList.add('hidden');
+      dictView.classList.add('hidden');
+      fcView.classList.add('hidden');
+      quizView.classList.add('hidden');
+      lessonView.classList.add('hidden');
+      if (state.activeTab === 'alphabet') {
+        alphaView.classList.remove('hidden');
+        renderAlphabet();
+      } else if (state.activeTab === 'blending') {
+        blendingView.classList.remove('hidden');
+        renderBlending();
+      } else if (state.activeTab === 'grammar') {
+        grammarView.classList.remove('hidden');
+        renderGrammarGuide();
+      } else if (state.activeTab === 'flashcards') {
+        fcView.classList.remove('hidden');
+        renderFlashcards();
+      } else if (state.activeTab === 'quiz') {
+        quizView.classList.remove('hidden');
+        renderQuiz();
+      } else if (state.activeTab === 'lesson') {
+        lessonView.classList.remove('hidden');
+        renderLessonSheet();
+      } else {
+        dictView.classList.remove('hidden');
+        renderCategories();
+        renderAlphaBar();
+        const filtered = getFilteredWords();
+        renderWordList(filtered);
+        renderWordDetail(filtered);
+      }
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+      document.getElementById('posFilter').value = state.pos;
+      document.getElementById('levelFilter').value = state.level;
+      document.getElementById('accentSelect').value = state.accent;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openAddModalWithPrefill(prefill = {}) {
+      const form = document.getElementById('addWordForm');
+      form.reset();
+      Object.entries(prefill).forEach(([k, v]) => {
+        if (form.elements[k]) form.elements[k].value = v;
+      });
+      document.getElementById('addWordModal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addWordModal').classList.add('hidden');
+    }
+
+    function bindEvents() {
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('#blendingFilterGroup button[data-bf]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.blendingFilter = btn.dataset.bf;
+          renderBlending();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      document.querySelectorAll('#alphabetFilterGroup button[data-af]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.alphabetFilter = btn.dataset.af;
+          renderAlphabet();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.activeTab = tab.dataset.tab;
+          render();
+        });
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        render();
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const filtered = getFilteredWords();
+          if (filtered.length === 0 && state.search.trim()) {
+            lookupOnline(state.search.trim());
+          }
+        }
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        render();
+      });
+
+      document.getElementById('onlineLookupBtn').addEventListener('click', () => lookupOnline());
+
+      document.getElementById('posFilter').addEventListener('change', (e) => {
+        state.pos = e.target.value;
+        render();
+      });
+
+      document.getElementById('categoryFilter').addEventListener('change', (e) => {
+        state.category = e.target.value;
+        render();
+      });
+
+      document.getElementById('accentSelect').addEventListener('change', (e) => {
+        state.accent = e.target.value;
+      });
+
+      document.getElementById('levelFilter').addEventListener('change', (e) => {
+        state.level = e.target.value;
+        render();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.search = '';
+        state.letter = 'ALL';
+        state.pos = 'all';
+        state.category = 'all';
+        state.level = 'all';
+        searchInput.value = '';
+        render();
+      });
+
+      document.getElementById('quizLevelSelect').addEventListener('change', (e) => {
+        state.quizSource = e.target.value;
+      });
+      document.getElementById('quizDirectionSelect').addEventListener('change', (e) => {
+        state.quizDirection = e.target.value;
+      });
+      document.getElementById('startQuizBtn').addEventListener('click', () => {
+        buildQuizQuestions();
+        renderQuiz();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('lessonLevelSelect').addEventListener('change', (e) => {
+        state.lessonLevel = e.target.value;
+        renderLessonSheet();
+      });
+      document.getElementById('lessonCategorySelect').addEventListener('change', (e) => {
+        state.lessonCategory = e.target.value;
+        renderLessonSheet();
+      });
+      document.getElementById('lessonModeSelect').addEventListener('change', (e) => {
+        state.lessonMode = e.target.value;
+        renderLessonSheet();
+      });
+      document.getElementById('printLessonBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('flashcardSource').addEventListener('change', (e) => {
+        state.flashcardSource = e.target.value;
+        state.flashcardOrder = [];
+        renderFlashcards();
+      });
+
+      document.getElementById('shuffleCardsBtn').addEventListener('click', () => {
+        syncFlashcardOrder();
+        const arr = [...state.flashcardOrder];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        state.flashcardOrder = arr;
+        state.flashcardIndex = 0;
+        state.flashcardFlipped = false;
+        renderFlashcards();
+        showToast('สลับลำดับแฟลชการ์ดแล้ว');
+      });
+
+      document.getElementById('openAddModalBtn').addEventListener('click', () => openAddModalWithPrefill());
+      document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('cancelAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('addWordModal').addEventListener('click', (e) => {
+        if (e.target.id === 'addWordModal') closeAddModal();
+      });
+
+      document.getElementById('addWordForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const word = (fd.get('word') || '').toString().trim();
+        const th = (fd.get('th') || '').toString().trim();
+        if (!word || !th) return;
+        const newEntry = {
+          id: 'custom_' + Date.now(),
+          word,
+          ipa: (fd.get('ipa') || '').toString().trim(),
+          pos: (fd.get('pos') || 'noun').toString(),
+          category: (fd.get('category') || 'คำศัพท์ของฉัน').toString().trim() || 'คำศัพท์ของฉัน',
+          th,
+          en: (fd.get('en') || '').toString().trim(),
+          exEn: (fd.get('exEn') || '').toString().trim(),
+          exTh: (fd.get('exTh') || '').toString().trim(),
+          synonyms: (fd.get('synonyms') || '').toString().split(',').map((s) => s.trim()).filter(Boolean),
+          antonyms: (fd.get('antonyms') || '').toString().split(',').map((s) => s.trim()).filter(Boolean),
+          isCustom: true,
+        };
+        state.customWords.unshift(newEntry);
+        safeSetJSON(STORAGE_KEY_CUSTOM, state.customWords);
+        state.activeTab = 'dictionary';
+        state.letter = 'ALL';
+        state.pos = 'all';
+        state.category = 'all';
+        state.search = '';
+        searchInput.value = '';
+        state.selectedId = newEntry.id;
+        closeAddModal();
+        showToast(`เพิ่มคำว่า "${word}" แล้ว`);
+        render();
+      });
+    }
+
+    renderTheme();
+    renderWotd();
+    bindEvents();
+    render();
+  </script>
+</body>
+</html>
